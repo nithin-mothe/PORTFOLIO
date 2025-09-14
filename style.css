@@ -1,0 +1,461 @@
+/* Contact icons row styling */
+.contact-icons {
+    display: flex;
+    gap: 32px;
+    justify-content: center;
+    align-items: center;
+    margin-top: 18px;
+}
+.contact-icon img {
+    transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 0 8px #00ffe7, 0 0 2px #EC4899;
+    border-radius: 50%;
+    background: #fff;
+}
+.contact-icon:hover img {
+    transform: scale(1.15);
+    box-shadow: 0 0 16px #8B5CF6, 0 0 8px #EC4899;
+}
+/* Dedicated style for NITHIN MOTHE neon text for clarity */
+#nithinName {
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 900;
+    font-size: 3.2rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    background: linear-gradient(90deg, #00ffe7 0%, #EC4899 50%, #8B5CF6 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+    position: relative;
+    filter: none;
+    text-shadow:
+        0 0 2px #00ffe7,
+        0 0 4px #EC4899,
+        0 0 6px #8B5CF6;
+    transition: text-shadow 0.6s, background 0.3s;
+}
+
+#nithinName:hover {
+    text-shadow:
+        0 0 6px #00ffe7,
+        0 0 12px #EC4899,
+        0 0 18px #8B5CF6;
+}
+/* Cinematic 3D night background canvas */
+#bgCanvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 0;
+    pointer-events: none;
+}
+/* 3D background canvas container */
+#bgCanvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 0;
+    pointer-events: none;
+}
+/* Gradient text hover effect for nav links and headings */
+/* Pure gradient text hover effect, no background box */
+.gradient-text {
+    color: #D4AF37;
+    background: linear-gradient(90deg, #D4AF37 0%, #fff 50%, #D4AF37 100%);
+    background-size: 200% 100%;
+    background-position: 0% 0%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    transition: background-position 0.7s cubic-bezier(.68,-0.55,.27,1.55), color 0.2s;
+    position: relative;
+}
+
+.gradient-text:hover {
+    background-position: 100% 0%;
+    color: #D4AF37;
+}
+
+/* Remove unwanted background highlight for nav links */
+nav a {
+    background: none !important;
+}
+/* 3D background canvas styles */
+#bg3d {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 0;
+    display: block;
+    pointer-events: none;
+    background: transparent;
+}
+
+body > nav, body > header, body > main, body > footer {
+    position: relative;
+    z-index: 2;
+}
+/* 3D background canvas styles */
+#bg3d {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 0;
+    display: block;
+    pointer-events: none;
+    background: transparent;
+}
+
+body > nav, body > header, body > main, body > footer {
+    position: relative;
+    z-index: 2;
+}
+body > nav, body > header, body > main, body > footer {
+    position: relative;
+    z-index: 2;
+}
+.profile-img-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    margin-bottom: 24px;
+}
+
+.profile-img {
+    width: 180px;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 50%;
+    box-shadow: 0 0 32px #00ffe7, 0 0 8px #fff;
+    border: 6px solid #fff;
+    transition: box-shadow 0.3s, transform 0.3s;
+    cursor: pointer;
+}
+
+.profile-img:hover {
+    box-shadow: 0 0 64px #00ffe7, 0 0 24px #fff;
+    transform: scale(1.08) rotate(-2deg);
+}
+
+#nithinName.tap-animate {
+    animation: tapGlow 0.7s cubic-bezier(.68,-0.55,.27,1.55);
+}
+
+@keyframes tapGlow {
+    0% { color: #D4AF37; text-shadow: 0 0 24px #D4AF37; }
+    60% { color: #fff; text-shadow: 0 0 48px #D4AF37; }
+    100% { color: #D4AF37; text-shadow: 0 0 24px #D4AF37; }
+}
+.profile-img-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    margin-bottom: 24px;
+}
+
+.profile-img {
+    width: 180px;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 50%;
+    box-shadow: 0 0 32px #00ffe7, 0 0 8px #fff;
+    border: 6px solid #fff;
+    transition: box-shadow 0.3s, transform 0.3s;
+    cursor: pointer;
+}
+
+.profile-img:hover {
+    box-shadow: 0 0 64px #00ffe7, 0 0 24px #fff;
+    transform: scale(1.08) rotate(-2deg);
+}
+
+#nithinName.tap-animate {
+    animation: tapGlow 0.7s cubic-bezier(.68,-0.55,.27,1.55);
+}
+
+@keyframes tapGlow {
+    0% { color: #D4AF37; text-shadow: 0 0 24px #D4AF37; }
+    60% { color: #D4AF37; text-shadow: 0 0 48px #D4AF37 }
+    100% { color: #D4AF37; text-shadow: 0 0 24px #D4AF37; }
+}
+/* 3D background canvas styles */
+/* 3D background only for home section */
+/* 3D background canvas styles */
+.animated-img {
+    box-shadow: 0 0 32px #00ffe7, 0 0 8px #fff;
+    animation: imgPop 1.2s cubic-bezier(.68,-0.55,.27,1.55) 1;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.animated-img:hover {
+    transform: scale(1.08) rotate(-2deg);
+    box-shadow: 0 0 64px #00ffe7, 0 0 24px #fff;
+}
+
+@keyframes imgPop {
+    0% { transform: scale(0.7); opacity: 0; }
+    80% { transform: scale(1.1); opacity: 1; }
+    100% { transform: scale(1); }
+}
+
+.animated-text {
+    animation: glowIn 1.2s ease;
+}
+
+@keyframes glowIn {
+    0% { opacity: 0; text-shadow: none; }
+    60% { opacity: 1; text-shadow: 0 0 24px #00ffe7; }
+    100% { opacity: 1; text-shadow: 0 0 48px #00ffe7; }
+}
+
+.typing {
+    font-family: 'Orbitron', monospace;
+    font-size: 1.5rem;
+    color: #1E3A8A;
+    min-height: 2.2em;
+    letter-spacing: 2px;
+    border-right: 2px solid #00ffe7;
+    white-space: nowrap;
+    overflow: hidden;
+    animation: blink-caret 0.7s step-end infinite;
+}
+
+@keyframes blink-caret {
+    from, to { border-color: transparent; }
+    50% { border-color: #00ffe7; }
+}
+
+.animated-section {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.8s cubic-bezier(.68,-0.55,.27,1.55), transform 0.8s cubic-bezier(.68,-0.55,.27,1.55);
+}
+
+.animated-section.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+body {
+    margin: 0;
+    font-family: 'Roboto', Arial, sans-serif;
+    background: #f5f5f5;
+    color: #222;
+    transition: background 0.5s;
+}
+
+.hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    position: relative;
+}
+
+.hero-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    text-align: center;
+}
+
+
+.profile-img {
+    width: 180px;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 50%;
+    box-shadow: 0 0 32px #e0e0e0, 0 0 8px #fff;
+    margin-bottom: 32px;
+    border: 4px solid #fff;
+    transition: box-shadow 0.3s;
+}
+
+.profile-img:hover {
+    box-shadow: 0 0 48px #00ffe7, 0 0 16px #fff;
+}
+
+
+.glow-text {
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 900;
+    font-size: 3.2rem;
+    color: #222;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    text-shadow: 0 0 12px grey, 0 0 32px grey;
+    background: linear-gradient(90deg, grey 0%, #fff 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    transition: background 0.5s, text-shadow 0.5s, letter-spacing 0.3s;
+    cursor: pointer;
+}
+
+/* Glowing effect for name */
+.glow-text {
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 900;
+    font-size: 3.2rem;
+    color:rgba(128, 128, 128, 0.945);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    text-shadow: 0 0 24px #00e1ff, 0 0 48px #00fbff, 0 0 96px #00e1ff;
+    transition: text-shadow 0.4s cubic-bezier(.68,-0.55,.27,1.55), color 0.3s, letter-spacing 0.3s;
+    cursor: pointer;
+}
+
+.glow-text:hover {
+    color: #fff;
+    text-shadow: 0 0 48px #00ffe7, 0 0 96px #00ffe7, 0 0 128px #00ffe7;
+    letter-spacing: 0.22em;
+}
+/* Attractive glowing hover effect for headings */
+/* Attractive glowing hover effect for headings (purple) */
+h3 {
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: grey;
+    transition: color 0.4s, letter-spacing 0.3s, text-shadow 0.5s cubic-bezier(.68,-0.55,.27,1.55);
+    text-shadow: 0 0 16px grey, 0 0 24px grey;
+    cursor: pointer;
+}
+
+h3:hover {
+    color: #fff;
+    letter-spacing: 0.22em;
+    text-shadow: 0 0 32px grey, 0 0 64px grey, 0 0 96px grey;
+}
+
+section {
+    margin: 48px auto;
+    max-width: 700px;
+    background: #fff;
+    border-radius: 24px;
+    padding: 40px;
+    box-shadow: 0 2px 24px rgba(0,0,0,0.08);
+    transition: box-shadow 0.3s;
+}
+
+section:hover {
+    box-shadow: 0 4px 32px rgba(0,255,231,0.12);
+}
+
+h3 {
+    color: #00ffe7;
+    font-family: 'Orbitron', sans-serif;
+    margin-bottom: 24px;
+    font-size: 2rem;
+}
+
+ul {
+    list-style: none;
+    padding: 0;
+}
+
+li {
+    margin-bottom: 12px;
+    font-size: 1.15rem;
+}
+
+.project-card {
+    background: #f0f8ff;
+    border-left: 6px solid #00ffe7;
+    padding: 20px 32px;
+    border-radius: 12px;
+    margin-top: 16px;
+    box-shadow: 0 2px 12px rgba(0,255,231,0.08);
+}
+
+footer {
+    text-align: center;
+    padding: 32px 0;
+    background: #fff;
+    color: #aaa;
+    font-size: 1.1rem;
+    letter-spacing: 1px;
+    border-top: 1px solid #eee;
+}
+
+@media (max-width: 700px) {
+    main {
+        padding: 16px 0;
+    }
+    section {
+        padding: 16px;
+    }
+    .profile-img {
+        width: 100px;
+        height: 100px;
+    }
+    .glow-text {
+        font-size: 2rem;
+    }
+    h3 {
+        font-size: 1.3rem;
+    }
+}
+
+/* Navigation styles for bettinasosa.com look */
+nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background: rgba(0,0,0,0.2);
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+    z-index: 100;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 64px;
+}
+
+nav ul {
+    display: flex;
+    gap: 32px;
+}
+
+nav li {
+    font-size: 1.1rem;
+    color: #000;
+    cursor: pointer;
+    transition: color 0.2s;
+}
+
+nav a {
+    text-decoration: none;
+    color: #000;
+    padding: 4px 12px;
+    border-radius: 8px;
+    transition: background 0.2s, color 0.2s;
+}
+
+nav a.active {
+    background: rgba(0,0,0,0.2);
+    
+}
+
+nav li:hover a,
+nav a:hover {
+    color: #00ffe7;
+}
