@@ -95,7 +95,7 @@ aside .jump :focus-visible{outline-color:#fff1d6}
   $("themes").addEventListener("change", e => { theme = e.target.value; $("tnote").textContent = !paid && theme !== "marigold" ? "You can play with this colour here. Sending it is part of the full version." : ""; build(show.act === "end" ? "end" : show.act === "closed" ? "closed" : "candles"); });
   $("jump").addEventListener("click", e => { const b = e.target.closest("button"); if (b) build(b.dataset.to); });
   $("form").addEventListener("submit", e => {
-    e.preventDefault(); const c = card();
+    e.preventDefault(); clearTimeout(wait); const c = card();
     if (!c.name) { $("done").textContent = "Add the birthday name first."; $("name").focus(); return; }
     if (!paid && theme !== "marigold") { $("done").textContent = "Pick Marigold to send it free, or get the full version below for this colour."; return; }
     $("done").textContent = "";
