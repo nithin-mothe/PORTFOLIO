@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Birthday surprise page with their name on it</title>
+<meta name="description" content="Type a name and get a birthday show you can send as a link: a curtain opens, a cake rises, they swipe out the candles and read your letter. Free to try on your phone.">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#d53a24"><link rel="canonical" href="https://paper-theatre.onrender.com/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23d53a24'/%3E%3Cpath d='M16 5v22' stroke='%23f7b32b' stroke-width='3'/%3E%3C/svg%3E">
+<meta property="og:title" content="A birthday show with their name on it"><meta property="og:description" content="Type a name, watch it play, send the link. Free to try on your phone."><meta property="og:image" content="https://paper-theatre.onrender.com/a/share.jpg"><meta property="og:url" content="https://paper-theatre.onrender.com/"><meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/a/fonts.css">
+<style>
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#0f4150;color:#fff1d6;font:17px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{background:#d53a24;border-bottom:10px solid #f7b32b;padding:26px 20px 22px}
+header div,main{max-width:1120px;margin:auto}
+h1{font:400 clamp(32px,6vw,50px)/1.05 "Shrikhand",sans-serif;margin:0 0 6px}
+header p{margin:0;max-width:60ch}
+main{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:32px;padding:28px 20px 60px;align-items:start}
+form{background:#fff1d6;color:#3b1630;border-radius:14px;padding:24px;box-shadow:8px 12px 0 #0004}
+label,legend{display:block;font-weight:700;margin:0 0 6px;padding:0}
+.f{margin:0 0 20px}.two{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:16px}
+small{display:block;color:#6a4560;margin-top:5px;font-size:14px}
+input,textarea,button{font:inherit}
+input[type=text],textarea{width:100%;padding:11px 12px;border:2px solid #b996a5;border-radius:8px;background:#fff;color:#3b1630;font-size:17px}
+input[type=file]{max-width:100%}
+textarea{min-height:170px;resize:vertical}
+:focus-visible{outline:3px solid #d53a24;outline-offset:2px}
+fieldset{border:0;margin:0 0 20px;padding:0}
+.themes{display:flex;flex-wrap:wrap;gap:10px}
+.themes label{display:flex;align-items:center;gap:8px;border:2px solid #b996a5;border-radius:8px;padding:8px 14px;cursor:pointer;font-weight:600;min-height:46px;margin:0;white-space:nowrap}
+.themes label:has(:checked){border-color:#3b1630;background:#ffe2a8}
+.themes i{flex:none;width:22px;height:22px;border-radius:50%;border:4px solid}
+#shots{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+#shots div{position:relative;width:92px;height:92px}
+#shots img{width:92px;height:92px;object-fit:cover;border-radius:6px;display:block}
+#shots button{position:absolute;right:-6px;top:-6px;width:34px;height:34px;border-radius:50%;border:0;background:#3b1630;color:#fff;cursor:pointer;line-height:1}
+.go{width:100%;border:0;border-radius:10px;background:#d53a24;color:#fff;font-weight:700;font-size:19px;padding:15px;cursor:pointer;box-shadow:0 5px 0 #8f1f10}
+.go:active{transform:translateY(3px);box-shadow:0 2px 0 #8f1f10}
+#done{margin:14px 0 0;font-weight:600}
+aside{position:sticky;top:20px}
+#stage{display:block;width:100%;height:min(76vh,760px);border-radius:14px;cursor:pointer;touch-action:pan-y;background:#3b1630}
+.jump{display:flex;gap:8px;margin-top:12px}
+.jump button{flex:1;padding:10px 4px;border-radius:8px;border:2px solid #f7b32b;background:none;color:#fff1d6;font-weight:600;cursor:pointer}
+aside .jump :focus-visible{outline-color:#fff1d6}
+@media(max-width:860px){main{grid-template-columns:minmax(0,1fr)}aside{position:static;order:-1}#stage{height:62vh}}
+.lock{color:#8f1f10;font-weight:700;font-size:14px}
+.themes label.off{opacity:.62}
+.go.two2{background:#3b1630;box-shadow:0 5px 0 #190812;text-align:center;text-decoration:none;display:block}
+#out{margin:20px 0 0;padding:18px;border:3px solid #f7b32b;border-radius:12px;background:#fff}
+#out[hidden]{display:none}#out h2,#full h2{font:400 26px/1.1 "Shrikhand",sans-serif;margin:0 0 8px}
+#out p{margin:0 0 14px}#link{width:100%;font-size:14px;padding:10px;border:2px solid #b996a5;border-radius:8px;color:#3b1630;background:#fff}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}.row a,.row button{flex:1 1 130px;text-align:center;padding:12px;border-radius:8px;border:2px solid #3b1630;background:none;color:#3b1630;font-weight:700;text-decoration:none;cursor:pointer}
+.row .hot{background:#1c7a45;border-color:#1c7a45;color:#fff}
+#full{background:#f7b32b;color:#3b1630;border-radius:14px;padding:24px;grid-column:1/-1;box-shadow:8px 12px 0 #0004}
+#full ul{margin:0 0 16px;padding-left:20px}#full li{margin:4px 0}#full p{margin:14px 0 0;font-size:15px}
+#full[hidden]{display:none}footer{max-width:1120px;margin:auto;padding:0 20px 40px;font-size:15px;color:#cfe0dd}
+.nojs{padding:20px}
+</style></head><body>
+<header><div><h1>A birthday show with their name on it</h1><p>Type a name, watch it play, send the link. Free to try, right here on your phone.</p></div></header>
+<main>
+<form id="form">
+  <div class="two"><div class="f"><label for="name">Whose birthday is it?</label><input type="text" id="name" maxlength="28" placeholder="Ananya" autocomplete="off" required></div>
+  <div class="f"><label for="age">Turning</label><input type="text" id="age" maxlength="3" inputmode="numeric" autocomplete="off"><small>Optional</small></div></div>
+  <div class="f"><label for="message">Your letter</label><textarea id="message" maxlength="150">You make ordinary days feel like the good part of a film. Happy birthday!</textarea><small><span id="left">0</span> of <span id="max">150</span> characters</small></div>
+  <div class="two" style="grid-template-columns:repeat(2,minmax(0,1fr))"><div class="f"><label for="closing">Sign off</label><input type="text" id="closing" maxlength="36" value="With love,"></div>
+  <div class="f"><label for="from">Your name</label><input type="text" id="from" maxlength="30" autocomplete="off"></div></div>
+  <fieldset><legend>Curtain colour</legend><div class="themes" id="themes"></div><p id="tnote" class="lock" role="status" style="margin:8px 0 0"></p></fieldset>
+  <button class="go" type="submit">Get my link</button>
+  <p id="done" role="status"></p>
+  <div id="out" hidden><h2>Your link is ready</h2><p>Open it once to check, then send it. The words are inside the link itself, so nothing is stored on a server and anyone with the link can read them.</p>
+    <label for="link">Link</label><input id="link" readonly>
+    <div class="row"><a id="wa" class="hot" target="_blank" rel="noopener">Send on WhatsApp</a><button type="button" id="copy">Copy link</button><a id="open" target="_blank" rel="noopener">Open it</a></div></div>
+</form>
+<aside aria-label="Preview"><canvas id="stage" tabindex="0" role="button" aria-label="Preview of the show. Press Enter to move it forward."></canvas>
+<div class="jump" id="jump"><button type="button" data-to="closed">Curtain</button><button type="button" data-to="candles">Cake</button><button type="button" data-to="end">Letter</button></div></aside>
+<section id="full"><h2>Full version, ₹99 once</h2>
+<ul><li>All three curtain colours</li><li>A letter of up to 700 characters</li><li>No “Make one for your friend” button at the end</li><li>A photo version for up to 4 of your pictures. That part needs a laptop.</li><li>Make as many as you like for people you know</li></ul>
+<a class="go two2" href="https://topmate.io/nithin_mothe/2488466">Get the full version on Topmate</a>
+<p>Already bought it? Open the maker link that came in your download.</p></section>
+</main>
+<footer>Made by Nithin Mothe, with the help of AI tools.</footer>
+<script src="/a/link.js"></script><script src="/a/engine.js"></script><script src="/a/music.js"></script>
+<script>
+{
+  const $ = id => document.getElementById(id), fields = ["name", "age", "message", "closing", "from"], canvas = $("stage"), music = MusicBox();
+  let show, theme = "marigold", down = false, paid = false;
+  $("themes").innerHTML = Object.entries(THEMES).map(([k, v]) => `<label class="${k === theme ? "" : "off"}"><input type="radio" name="theme" value="${k}" ${k === theme ? "checked" : ""}><i style="background:${v.curtain};border-color:${v.back}"></i>${v.label}</label>`).join("");
+  const card = () => Object.assign({ theme }, Object.fromEntries(fields.map(f => [f, $(f).value.trim()])));
+  const size = () => show.resize(canvas.clientWidth, canvas.clientHeight, Math.min(2, devicePixelRatio || 1));
+  function build(to) {
+    const c = card(); if (!c.name) c.name = "Ananya";
+    show = BirthdayShow(canvas, Object.assign(c, { images: [] }), { onSound: music.effect }); size(); show.jump(to || "closed");
+    $("left").textContent = $("message").value.length; $("out").hidden = true;
+  }
+  let wait; const soon = to => { clearTimeout(wait); wait = setTimeout(() => build(to), 250); };
+  const seen = { name: "closed", age: "candles", message: "end", closing: "end", from: "end" };
+  fields.forEach(f => $(f).addEventListener("input", () => soon(seen[f])));
+  $("themes").addEventListener("change", e => { theme = e.target.value; $("tnote").textContent = !paid && theme !== "marigold" ? "You can play with this colour here. Sending it is part of the full version." : ""; build(show.act === "end" ? "end" : show.act === "closed" ? "closed" : "candles"); });
+  $("jump").addEventListener("click", e => { const b = e.target.closest("button"); if (b) build(b.dataset.to); });
+  $("form").addEventListener("submit", e => {
+    e.preventDefault(); const c = card();
+    if (!c.name) { $("done").textContent = "Add the birthday name first."; $("name").focus(); return; }
+    if (!paid && theme !== "marigold") { $("done").textContent = "Pick Marigold to send it free, or get the full version below for this colour."; return; }
+    $("done").textContent = "";
+    const url = location.origin + "/p/#" + cardToHash(c, paid); $("link").value = url; $("open").href = url;
+    $("wa").href = "https://wa.me/?text=" + encodeURIComponent("Open this with the sound on: " + url); $("out").hidden = false; $("out").scrollIntoView({ block: "center", behavior: "smooth" });
+  });
+  $("copy").addEventListener("click", async () => { try { await navigator.clipboard.writeText($("link").value); } catch (x) { $("link").select(); document.execCommand("copy"); } $("copy").textContent = "Copied"; setTimeout(() => ($("copy").textContent = "Copy link"), 2000); });
+  const at = (e, m) => { const b = canvas.getBoundingClientRect(), k = canvas.width / b.width; show.press((e.clientX - b.left) * k, (e.clientY - b.top) * k, m); };
+  canvas.addEventListener("pointerdown", e => { down = true; music.start(); at(e, false); }); canvas.addEventListener("pointermove", e => down && at(e, true));
+  addEventListener("pointerup", () => (down = false)); addEventListener("pointercancel", () => (down = false));
+  canvas.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); music.start(); show.advance(); } });
+  document.addEventListener("visibilitychange", () => music.pause(document.hidden));
+  addEventListener("resize", () => size());
+  async function unlock() {
+    let k = ""; const m = location.hash.match(/^#key=(\w+)$/);
+    try { k = m ? m[1] : localStorage.getItem("pt") || ""; } catch (x) { k = m ? m[1] : ""; }
+    if (!k || !window.crypto || !crypto.subtle) return;
+    const h = [...new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(k)))].map(b => b.toString(16).padStart(2, "0")).join("");
+    if (h !== "f44f6f39c306385ffa3130f5698f77c6a761d3f60c70656d4f75fd6efd484c5d") return;
+    paid = true; try { localStorage.setItem("pt", k); } catch (x) {}
+    $("message").maxLength = 700; $("max").textContent = "700"; $("full").hidden = true; $("tnote").textContent = "";
+    document.querySelectorAll(".off").forEach(x => x.classList.remove("off")); document.querySelector("header p").textContent = "Your full version is on. Every colour and the long letter are open on this device.";
+    if (m) history.replaceState(null, "", "/");
+  }
+  build(); unlock(); addEventListener("hashchange", unlock);
+  document.fonts && Promise.all([document.fonts.load('40px "Shrikhand"', "a"), document.fonts.load('40px "Kalam"', "a")]).then(() => size()).catch(() => {});
+  let last = 0; requestAnimationFrame(function tick(now) { show.step(Math.min(.05, (now - last) / 1000 || 0)); last = now; show.draw(); requestAnimationFrame(tick); });
+}
+</script></body></html>

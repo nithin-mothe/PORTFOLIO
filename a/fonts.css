@@ -1,0 +1,6 @@
+@font-face{font-family:"Shrikhand";font-display:swap;src:url(/a/shrikhand-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122}
+@font-face{font-family:"Shrikhand";font-display:swap;src:url(/a/shrikhand-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+1E00-1E9F,U+1EF2-1EFF}
+@font-face{font-family:"Shrikhand";font-display:swap;src:url(/a/shrikhand-gujarati.woff2) format("woff2");unicode-range:U+0A80-0AFF}
+@font-face{font-family:"Kalam";font-display:swap;src:url(/a/kalam-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122}
+@font-face{font-family:"Kalam";font-display:swap;src:url(/a/kalam-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+1E00-1E9F,U+1EF2-1EFF}
+@font-face{font-family:"Kalam";font-display:swap;src:url(/a/kalam-devanagari.woff2) format("woff2");unicode-range:U+0900-097F,U+200C-200D,U+20B9,U+25CC}

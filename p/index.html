@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>A birthday surprise</title>
+<meta property="og:title" content="A birthday surprise, made for you"><meta property="og:description" content="Turn the sound on and tap the curtain."><meta property="og:image" content="https://paper-theatre.onrender.com/a/curtain.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#3b1630"><meta name="robots" content="noindex">
+<link rel="stylesheet" href="/a/fonts.css"><style>
+html,body{margin:0;height:100%;background:#3b1630;overflow:hidden;overscroll-behavior:none}
+#stage{display:block;width:100vw;height:100vh;height:100dvh;touch-action:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#stage:focus-visible{outline:4px solid #f7b32b;outline-offset:-6px}
+#sound{position:fixed;right:10px;bottom:10px;width:44px;height:44px;border:0;border-radius:50%;background:#0000;color:#fff1d6;padding:11px;cursor:pointer}
+#sound:focus-visible{outline:3px solid #f7b32b}#sound.off path+path{display:none}#sound.off{opacity:.55}
+#say{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}#more{position:fixed;left:50%;top:max(12px,env(safe-area-inset-top));transform:translateX(-50%);background:#f7b32b;color:#3b1630;font:700 16px/1.2 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:14px 20px;border-radius:10px;text-decoration:none;white-space:nowrap;box-shadow:0 5px 0 #0005}
+#more[hidden]{display:none}#more:focus-visible{outline:3px solid #fff1d6;outline-offset:2px}
+</style></head>
+<body><canvas id="stage" tabindex="0" role="button" aria-label="Paper theatre birthday show"></canvas>
+<button id="sound" type="button" aria-pressed="true" aria-label="Sound"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a9 9 0 0 1 0 12"/></svg></button>
+<p id="say" aria-live="polite"></p>
+<a id="more" href="/" hidden>Make one for your friend</a>
+<script type="application/json" id="card">{}</script>
+<script src="/a/link.js"></script><script src="/a/engine.js"></script><script src="/a/music.js"></script>
+<script>
+{
+  const card = hashToCard(location.hash);
+  if (!card) location.replace("/");
+  else {
+    document.getElementById("card").textContent = JSON.stringify(card);
+    const real = BirthdayShow, more = document.getElementById("more");
+    if (card.free) window.BirthdayShow = (c, o, h) => real(c, o, Object.assign({}, h, { onAct: a => { h.onAct(a); more.hidden = a !== "end"; } }));
+    const s = document.createElement("script"); s.src = "/a/player.js"; document.body.append(s);
+  }
+  addEventListener("hashchange", () => location.reload());
+}
+</script>
+</body></html>
