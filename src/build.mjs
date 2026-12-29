@@ -5,7 +5,7 @@ const r=await R('esbuild').build({entryPoints:[here+'/app.js'],bundle:true,minif
 const js=r.outputFiles[0].text.replace(/<\/script/gi,'<\\/script').replace(/<!--/g,'<\\!--');
 const font=fs.readFileSync(T+'/node_modules/@fontsource-variable/atkinson-hyperlegible-next/files/atkinson-hyperlegible-next-latin-wght-normal.woff2').toString('base64');
 const H=fs.readFileSync(here+'/index.html','utf8'),F=p=>fs.readFileSync(T+'/node_modules/@fontsource/'+p).toString('base64'),fill=h=>h.replace('__ANTON__',()=>F('anton/files/anton-latin-400-normal.woff2')).replace('__HAND__',()=>F('caveat/files/caveat-latin-700-normal.woff2')).replace('__FONT__',()=>font).replace('__APP__',()=>js);
-const U='https://between-the-lines.onrender.com/';
+const U='https://between-the-lines-7hv1.onrender.com/';
 const head=`<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src data: blob:; connect-src 'self'; frame-src 'self' about:; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
 <meta property="og:title" content="Your AI can read what you can’t see"><meta property="og:description" content="Open a file and see the words hidden from you that an AI can still read."><meta property="og:image" content="${U}share.png"><meta property="og:url" content="${U}"><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image"><link rel="canonical" href="${U}">`;
