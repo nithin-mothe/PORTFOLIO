@@ -1,0 +1,15 @@
+// node video.cjs TOOLS SITE SAMPLES OUT [t,t,..]  (times = stills only)
+const [,,T,SITE,SAM,OUT,ST]=process.argv,R=require('module').createRequire(T+'/package.json'),{chromium}=R('playwright-core'),http=require('http'),fs=require('fs'),path=require('path'),Ct=R('@sparticuz/chromium'),C=Ct.default||Ct;
+const font=T+'/node_modules/@fontsource-variable/atkinson-hyperlegible-next/files/atkinson-hyperlegible-next-latin-wght-normal.woff2';
+(async()=>{http.createServer((q,r)=>{const u=q.url;const f=u==='/stage'?__dirname+'/stage.html':u==='/font.woff2'?font:u==='/anton.woff2'?T+'/node_modules/@fontsource/anton/files/anton-latin-400-normal.woff2':path.join(SITE,u);if(!fs.existsSync(f)){r.writeHead(404);return r.end()}r.writeHead(200,{'content-type':/html|stage/.test(f)?'text/html':'application/octet-stream'});fs.createReadStream(f).pipe(r)}).listen(8200);
+const FPS=30,N=Math.round(23.6*FPS),stills=ST&&ST.split(',').map(Number),J=stills?1:(+process.env.JOBS||3),exe=await C.executablePath();
+await Promise.all([...Array(J).keys()].map(async j=>{const b=await chromium.launch({executablePath:exe,args:C.args.filter(a=>!/single-process|site-isolation|disable-web-security/.test(a)),headless:true});
+const c=await b.newContext({viewport:{width:1080,height:1350},serviceWorkers:'block'});await c.addInitScript(()=>{window.__still=true});const p=await c.newPage();await p.goto('http://localhost:8200/stage');
+const fr=p.frames().filter(f=>f.url().endsWith('index.html'));for(const f of fr)await f.waitForSelector('#desk.ready');
+const el=await p.$$('iframe');const g=[];for(const h of el)g.push(await h.contentFrame());
+await g[1].setInputFiles('#file',SAM+'/Asha Rao resume.docx');await g[2].waitForSelector('#c3 .sheet');
+await g[1].waitForFunction(()=>/hidden order/.test(verdict.textContent));await p.waitForTimeout(400);await p.evaluate(()=>{setup()});
+if(process.env.SHARE){const h=await b.newPage({viewport:{width:1200,height:630}});await h.goto('http://localhost:8200/index.html');await h.waitForSelector('#desk.ready');await h.evaluate(()=>{const d=document.getElementById('desk');d.style.cssText='position:fixed;right:0;top:0;width:640px;height:630px;margin:0;z-index:9';d.querySelector('.hint').remove();const T=document.createElement('div');T.style.cssText='position:fixed;inset:0;z-index:8;background:#0c0719;padding:70px 0 0 56px';T.innerHTML='<h1 style="font-size:112px;width:520px;line-height:1.05">Your AI reads what you can’t see</h1>';document.body.append(T);T.after(d);d.classList.remove('sweep','glide');const s=d.querySelector('.uv .leaf').getBoundingClientRect(),b=d.getBoundingClientRect();__beam.set(s.left-b.left+s.width/2,s.top-b.top+s.height*.583);__beam.size(205)});await h.waitForTimeout(400);await h.screenshot({path:SITE+'/share.png'})}
+if(stills)for(const t of stills){await p.evaluate(t=>at(t),t);await p.screenshot({path:`${OUT}/s-${t}.png`})}
+else for(let n=j;n<N;n+=J){await p.evaluate(t=>at(t),n/FPS);await p.screenshot({path:`${OUT}/f${String(n).padStart(4,'0')}.jpg`,type:'jpeg',quality:95})}
+await b.close()}));process.exit()})().catch(e=>{console.log(e);process.exit(1)});

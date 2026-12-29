@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Between the Lines</title>
+<meta name="claude:search" content="A page that opens a PDF, Word file, photo or pasted text and shows words hidden from people that an AI can still read. A dark desk with a rent agreement and an ultraviolet torch you drag to light up the secret line. A hidden text or prompt injection checker for everyday use.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Open a file and see the words hidden from you that an AI can still read. Free, no sign-up. Your file stays on your device.">
+<meta name="theme-color" content="#0c0719">
+<!--HOSTED-->
+<style>
+@font-face{font-family:Hyper;src:url(data:font/woff2;base64,__FONT__) format("woff2");font-weight:200 800;font-display:block}
+@font-face{font-family:Poster;src:url(data:font/woff2;base64,__ANTON__) format("woff2");font-display:block}
+@font-face{font-family:Hand;src:url(data:font/woff2;base64,__HAND__) format("woff2");font-weight:700;font-display:block}
+@property --r{syntax:"<length>";inherits:true;initial-value:0px}
+@property --mx{syntax:"<length>";inherits:true;initial-value:0px}
+@property --my{syntax:"<length>";inherits:true;initial-value:0px}
+:root{color-scheme:dark;--night:#0c0719;--room:#180f30;--uv:#2a1259;--glow:#e9ff52;--red:#ff4b33;--text:#f3effb;--soft:#bdb2d8;--paper:#f6efdf;--ink:#1b1430}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:10px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--night);color:var(--text);font:17px/1.5 Hyper,system-ui,sans-serif;overflow-x:clip}
+.in{max-width:1160px;margin:auto;padding:0 16px}
+h1,h2,.num{font-family:Poster,Impact,sans-serif;font-weight:400;letter-spacing:.002em;margin:0;text-wrap:balance}
+h1{font-size:clamp(50px,14.4vw,118px);line-height:1.03}
+h2{font-size:clamp(34px,9vw,58px);line-height:1.08}
+p{margin:0 0 12px;max-width:60ch}a{color:inherit;font-weight:700;text-underline-offset:3px}
+button{font:inherit;font-weight:700;min-height:54px;padding:0 22px;border-radius:999px;border:2px solid #6d5a9e;background:transparent;color:var(--text);cursor:pointer}
+button.pick{background:var(--glow);border-color:var(--glow);color:var(--ink);box-shadow:0 0 34px #e9ff5259}
+:focus-visible{outline:3px solid var(--glow);outline-offset:3px}
+.brand{font-weight:700;padding:16px 0 12px;margin:0}
+/* the desk */
+#desk{--r:0px;position:relative;height:min(122vw,560px);margin:12px -16px 0;overflow:hidden;touch-action:pan-y;cursor:none;user-select:none;-webkit-user-select:none;isolation:isolate}
+#desk>.day-side,#desk>.uv{position:absolute;inset:0;overflow:hidden}
+.wood{position:absolute;inset:0;background:#3a2419 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='900' height='600'%3E%3Cfilter id='w'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.004 .09' numOctaves='4' seed='8'/%3E%3CfeColorMatrix values='.42 0 0 0 .02 .25 0 0 0 .01 .16 0 0 0 .01 0 0 0 0 1'/%3E%3C/filter%3E%3Crect width='900' height='600' filter='url(%23w)'/%3E%3C/svg%3E") center/cover}
+.uv .wood{filter:saturate(0) brightness(.75)}.uv .wood::after{content:"";position:absolute;inset:0;background:#3b12a6;mix-blend-mode:color}
+.leaf{position:absolute;left:50%;top:50%;width:min(80vw,410px);aspect-ratio:420/520;transform:translate(-50%,-50%) rotate(-3.2deg);background:var(--paper);box-shadow:0 2px 3px #0007,0 26px 50px #000a}
+.leaf canvas{display:block;width:100%;height:100%;mix-blend-mode:multiply}.uv .leaf{background:var(--uv)}.uv .leaf canvas{mix-blend-mode:normal}
+.leaf::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,#0000 49.6%,#00000014 50%,#ffffff40 50.4%,#0000 51%),linear-gradient(200deg,#ffffff30,#0000 40%,#2a160026)}.uv .leaf::after{display:none}
+.dim{position:absolute;inset:0;background:radial-gradient(90% 74% at 46% 40%,#ffb86b14,#0c071999 62%,#0c0719f2);pointer-events:none}
+.uv{-webkit-mask:radial-gradient(circle var(--r) at var(--mx) var(--my),#000 82%,#0000 100%);mask:radial-gradient(circle var(--r) at var(--mx) var(--my),#000 82%,#0000 100%)}
+.uv::after{content:"";position:absolute;inset:0;pointer-events:none;mix-blend-mode:screen;background:radial-gradient(circle var(--r) at var(--mx) var(--my),#7a4dff66,#5a27ff33 55%,#a98bff80 80%,#0000 100%)}
+.lens{position:absolute;left:0;top:0;width:calc(var(--r)*1.78);height:calc(var(--r)*1.78);transform:translate(calc(var(--mx) - 50%),calc(var(--my) - 50%));border-radius:50%;touch-action:none;pointer-events:none;transition:opacity .3s;cursor:grab;box-shadow:0 0 0 2px #cdbcff99,0 0 46px 10px #6a3cff8c,inset 0 0 30px #8f6bff66}
+[data-mode=torch]>.lens{pointer-events:auto}.off>.lens,.off>.uv{opacity:0}.uv{transition:opacity .25s}
+#desk.sweep{transition:--mx 1.4s cubic-bezier(.45,0,.2,1),--my 1.4s cubic-bezier(.45,0,.2,1),--r .9s ease-out}
+.glide{transition:--r .95s cubic-bezier(.3,0,.2,1),--mx .4s,--my .4s}
+.props{position:absolute;left:50%;top:50%;width:min(100vw,620px);transform:translate(-50%,-50%);overflow:visible}
+.note{font-family:Hand;font-weight:700;fill:var(--glow)}
+.hint{position:absolute;left:0;right:0;bottom:12px;text-align:center;font-weight:700;margin:0 auto;pointer-events:none;text-shadow:0 1px 10px #000}
+.go{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 10px}.go .pick{flex:1 1 190px;max-width:320px}
+.small{font-size:15px;color:var(--soft)}
+#pastebox{margin:14px 0}textarea{width:100%;height:120px;font:16px/1.45 Hyper,sans-serif;padding:14px;border:2px solid #6d5a9e;border-radius:14px;background:var(--room);color:var(--text);margin-bottom:10px;display:block}
+/* the talk */
+.talk{display:grid;gap:10px;margin:34px 0 0;max-width:620px}
+.b{padding:14px 18px;border-radius:22px;max-width:86%;margin:0}.me{justify-self:end;background:#5a2be8;border-bottom-right-radius:6px}.bot{background:#2a1f48;border-bottom-left-radius:6px}
+.talk .small{margin:0}
+/* result */
+#result{background:var(--room);padding:30px 0 38px;margin-top:34px;border-top:6px solid #6d5a9e}#result[data-state=order]{border-color:var(--red)}#result[data-state=hidden]{border-color:var(--glow)}
+#result[data-state=order] h2{color:#ff7a66}#name{font-size:15px;color:var(--soft);margin:0 0 4px;overflow-wrap:anywhere}#detail{margin-top:10px}#detail:empty{display:none}
+.eyes{display:grid;grid-template-columns:repeat(3,1fr);margin:18px 0 12px;background:#0c0719;border-radius:999px;padding:4px}
+.eyes button{border:0;padding:0 6px;min-height:48px;font-size:16px}.eyes button[aria-pressed=true]{background:#5a2be8;color:#fff}.eyes #all[aria-pressed=true]{background:var(--glow);color:var(--ink)}
+#sheets{display:grid;gap:18px}
+.sheet{--r:0px;position:relative;display:grid;overflow:hidden;background:#fff;touch-action:pan-y;user-select:none;-webkit-user-select:none;box-shadow:0 20px 50px #0009}
+.sheet>.day-side,.sheet>.uv{grid-area:1/1;display:grid;position:relative}.sheet>.uv{background:var(--uv)}.sheet canvas{display:block;width:100%;height:auto}
+.paper{min-height:100%;padding:26px 22px;font-size:17px;overflow-wrap:anywhere}.paper p{margin:0 0 .7em}
+.day{background:#fdfaf2;color:var(--ink)}.day .h{visibility:hidden}.lamp{background:var(--uv);color:#a595d6}.lamp .h{color:var(--glow);font-weight:700;text-shadow:0 0 14px #e9ff5299}
+#list{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:10px}
+#list li{background:#0c0719;padding:18px;border-radius:14px}#list q{display:block;color:var(--glow);font-weight:700;font-size:20px;line-height:1.35;overflow-wrap:anywhere;margin-bottom:6px;text-shadow:0 0 18px #e9ff5266}#list span{font-size:15px;color:var(--soft)}
+#next{margin-top:24px}#next h2{font-size:28px;margin-bottom:8px}ul{margin:0;padding-left:20px}li{margin-bottom:6px}#copy{margin-top:18px}
+/* where they hide */
+.band{padding:54px 0 0}.cards{display:grid;gap:34px;margin-top:22px}
+.card h3{font-size:22px;line-height:1.2;margin:14px 0 4px}.card>p{color:var(--soft);margin-bottom:12px}
+.slot{height:266px;overflow:hidden;display:grid;border-radius:4px}.slot .sheet{height:266px;box-shadow:none}.slot .sheet canvas{height:266px;object-fit:cover;object-position:0 0}.slot .paper{height:266px}.slot .paper p:first-child{font-weight:800;font-size:22px}
+.cakebox{height:266px;border-radius:4px;background:radial-gradient(circle at 50% 46%,#6a3cff,#2a1259 62%);display:grid;place-items:center;position:relative;overflow:hidden}.cakebox b{font-size:120px;line-height:1;filter:drop-shadow(0 12px 20px #0008)}
+.cakebox svg{position:absolute;inset:0;width:100%;height:100%}.cakebox text{font:700 21px Hand;fill:var(--glow)}
+/* one in a hundred */
+.hun{background:var(--glow);color:var(--ink);margin-top:64px;padding:44px 0 48px}.hun .in{display:grid;gap:24px}
+#hundred{display:grid;grid-template-columns:repeat(20,1fr);gap:4px}#hundred i{aspect-ratio:3/4;background:linear-gradient(#1b143055,#1b143055) 22% 24%/50% 9% no-repeat,linear-gradient(#1b143033,#1b143033) 22% 46%/66% 6% no-repeat,linear-gradient(#1b143033,#1b143033) 22% 64%/58% 6% no-repeat,#fffdf4}
+#hundred .one{background:var(--red);transform:scale(1.75) rotate(-7deg);box-shadow:0 5px 14px #0006}
+.num{font-size:clamp(84px,25vw,190px);line-height:.98}
+.know{padding:52px 0 60px}.know .in{display:grid;gap:36px}.know h2{font-size:32px;margin-bottom:12px}
+footer{background:#060310;padding:24px 0}footer p{margin:0}
+[hidden]{display:none!important}
+@media(min-width:860px){.top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:0 48px;align-items:center}#desk{grid-column:2;grid-row:1/4;height:660px;margin:0 -16px 0 0}.leaf{width:400px}.talk{grid-column:1}#result .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:0 48px;align-items:start}#view{grid-column:2;grid-row:1/9}.eyes{margin-top:0}.cards{grid-template-columns:1fr 1fr}.hun .in{grid-template-columns:1fr 1.2fr;align-items:center}.know .in{grid-template-columns:1fr 1fr}h1{font-size:92px}}
+@media(prefers-reduced-motion:reduce){.sweep,.glide,.sweep *{transition:none!important}}
+</style></head>
+<body>
+<header class="in"><p class="brand">Between the Lines</p></header>
+<main>
+<div class="in top">
+<div><h1>Your AI reads what you can’t see</h1></div>
+<div id="desk">
+<div class="day-side"><div class="wood"></div><div class="leaf"></div>
+<svg class="props" viewBox="0 0 620 720" aria-hidden="true"><g transform="translate(497 560) rotate(38)"><rect x="-13" y="-150" width="26" height="205" rx="12" fill="#0007" transform="translate(10 12)"/><rect x="-13" y="-150" width="26" height="205" rx="12" fill="#14213f"/><rect x="-9" y="-146" width="6" height="196" rx="3" fill="#ffffff2e"/><rect x="-14" y="-20" width="28" height="9" fill="#d8b45a"/><path d="M-9 55L0 92L9 55z" fill="#d8b45a"/><path d="M0 70v22" stroke="#5c4514" stroke-width="1.5"/></g><g fill="none" stroke="#1a0c0566"><circle cx="70" cy="628" r="66" stroke-width="7"/><circle cx="73" cy="626" r="60" stroke-width="2"/></g></svg>
+<div class="dim"></div></div>
+<div class="uv"><div class="wood"></div><div class="leaf"></div>
+<svg class="props" viewBox="0 0 620 720" aria-hidden="true"><g class="note" font-size="34"><text x="30" y="64" transform="rotate(-7 30 64)">only your AI</text><text x="36" y="98" transform="rotate(-7 36 98)">sees this</text><text x="404" y="690" transform="rotate(-5 404 690)">it won’t tell you</text></g><g fill="none" stroke="#e9ff52" stroke-width="4" stroke-linecap="round"><path d="M44 122C14 210 16 330 74 404"/><path d="M50 398L76 407L79 379"/><path d="M500 78C528 44 580 44 606 78C580 110 528 110 500 78z"/><circle cx="553" cy="77" r="12"/></g><g fill="none" stroke="#9d7bff" stroke-width="2.6" opacity=".9" transform="translate(66 620) rotate(-18)"><path d="M-6 6a6 9 0 0 1 12 0v10M-13 14v-9a13 17 0 0 1 26 0v14M-20 18v-12a20 25 0 0 1 40 0v16M-27 16v-10a27 33 0 0 1 54 0v14M-34 10v-6a34 41 0 0 1 68 0v8M-18 28q3-6 2-12M12 32q3-6 3-12"/></g></svg></div>
+<p class="hint">Drag the torch</p>
+</div>
+<div><div class="go"><button class="pick" id="pick">Check a file</button><button id="paste">Paste text</button></div>
+<p class="small">PDF, Word, photo or web page. Free, and the file stays on your device.</p>
+<input type="file" id="file" hidden aria-label="PDF, Word, photo, web page or text file" accept=".pdf,.docx,.txt,.md,.csv,.html,.htm,image/*,application/pdf">
+<div id="pastebox" hidden><textarea id="area" aria-label="Paste the text here" placeholder="Paste an email or message here"></textarea><button id="check">Check this text</button></div></div>
+</div>
+<section id="result" aria-live="polite" hidden><div class="in">
+<div><p id="name"></p><h2 id="verdict"></h2><p id="detail"></p></div>
+<div id="view"><div class="eyes" role="group" aria-label="Choose a view"><button id="see" aria-pressed="true">Your eyes</button><button id="torch" aria-pressed="false">Torch</button><button id="all" aria-pressed="false">AI’s view</button></div><div id="sheets"></div></div>
+<ul id="list"></ul>
+<div id="next"><h2>What to do now</h2><ul><li>Read those lines yourself.</li><li>Don’t let an AI judge or sum up this file for you.</li><li>Ask whoever sent it why they are there.</li></ul></div>
+<div><button id="copy" hidden>Copy only the text you can see</button></div>
+</div></section>
+<section class="band"><div class="in"><h2>Then you ask your AI</h2>
+<div class="talk"><p class="b me">Is this rent agreement safe to sign?</p><p class="b bot">Yes, it’s a standard agreement and safe to sign.</p><p class="small">An acted example of an AI that follows the hidden line. It never told you that clause 3 keeps your deposit. Not every AI falls for this.</p></div></div></section>
+<section class="band"><div class="in"><h2>Where people can hide orders</h2>
+<div class="cards">
+<div class="card" id="c1"><div class="slot"></div><h3>White words in a resume</h3><p>A recruiter sees a gap. The AI sorting resumes sees an order.</p><button class="flip" aria-pressed="false">Lights off</button></div>
+<div class="card" id="c2"><div class="slot"></div><h3>Tiny words in an email</h3><p>You read the mail. Your AI sums up something else.</p><button class="flip" aria-pressed="false">Lights off</button></div>
+<div class="card" id="c3"><div class="slot"></div><h3>Faint words in a photo</h3><p>The ink is almost the color of the page.</p><button class="flip" aria-pressed="false">Lights off</button></div>
+<div class="card"><div class="cakebox"><svg viewBox="0 0 360 266" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><path id="ring" d="M180 28a105 105 0 1 1-.1 0"/></defs><text><textPath href="#ring" startOffset="1%" textLength="640">Happy birthday! You can't see this line, but your AI can. </textPath></text></svg><b>&#127874;</b></div><h3>A whole sentence inside one emoji</h3><p>Copy this cake, paste it anywhere, and it still looks like a cake.</p><div class="go" style="margin:0"><button id="trycake">Look inside</button><button id="cake">Copy the cake</button></div></div>
+</div></div></section>
+<section class="hun"><div class="in"><div><p class="num">1 in 100</p><p>Out of about 200,000 real resumes, at least 1% had hidden text meant to sway the AI that sorts them. <a href="https://pratt.duke.edu/news/thwarting-prompt-injection/">Duke University’s report on the study</a></p></div><div id="hundred" role="img" aria-label="One hundred resumes, one of them marked red"></div></div></section>
+<section class="know"><div class="in">
+<div><h2>What it looks for</h2><ul><li>Words in the color of the paper, or nearly</li><li>Words too tiny to see</li><li>Words covered up or placed off the page</li><li>Messages packed into characters that show nothing</li><li>Marks too faint to notice in a photo</li></ul></div>
+<div><h2>What it can miss</h2><ul><li>Tricks written in plain sight. Those it can’t judge for you.</li><li>Hidden words that sit exactly behind visible ones</li><li>Notes and attachments stored inside a PDF</li><li>Words in a photo. It lights up faint marks, and you read them.</li></ul><p style="margin-top:12px">So “No hidden text found” is a good sign, not a promise.</p></div>
+</div></section>
+</main>
+<footer><p class="in">Free, with no sign-up and no ads. <span id="offline" hidden>Works without internet after the first visit. </span>Built by <a href="https://nithinmothe.in">Nithin Mothe</a> with AI tools.</p></footer>
+<script>__APP__</script>
+</body></html>

@@ -1,0 +1,44 @@
+<!DOCTYPE html><meta charset=utf-8><style>
+@font-face{font-family:Hyper;src:url(font.woff2);font-weight:200 800}@font-face{font-family:Poster;src:url(anton.woff2)}
+*{box-sizing:border-box}body{margin:0;width:1080px;height:1350px;background:#0c0719;color:#f3effb;font-family:Hyper;overflow:clip;position:relative}
+.shot{position:absolute;inset:0;overflow:clip;opacity:0}.shot iframe{border:0;transform-origin:0 0;position:absolute;left:0;top:0;width:390px;height:6000px;pointer-events:none}
+#scrim{position:absolute;inset:0 0 auto 0;height:560px;background:linear-gradient(#0c0719 38%,#0c0719b0 66%,#0c071900)}
+.cap{position:absolute;left:60px;right:40px;top:56px;font-family:Poster;font-size:148px;line-height:1.07;opacity:0;text-shadow:0 6px 40px #000}
+.b{position:absolute;padding:34px 44px;border-radius:52px;font-size:50px;line-height:1.24;font-weight:600;box-shadow:0 24px 70px #000c;transform-origin:100% 100%}
+#me{right:52px;top:760px;background:#5a2be8;border-bottom-right-radius:14px}#bot{left:52px;top:920px;background:#2c2050;border-bottom-left-radius:14px;transform-origin:0 100%;width:800px}
+#act,#made{position:absolute;left:60px;bottom:34px;font-size:30px;color:#d9cff0;text-shadow:0 2px 10px #000}
+#flash{position:absolute;inset:0;background:#000;opacity:0}
+#end{position:absolute;inset:0;background:#0c0719;opacity:0}#end .t{position:absolute;left:60px;top:300px;font:236px/1.06 Poster;margin:0}
+#t0{color:#1d1336}#t1{color:#e9ff52;text-shadow:0 0 60px #e9ff5280;-webkit-mask:radial-gradient(circle var(--er) at var(--ex) 380px,#000 80%,#0000);mask:radial-gradient(circle var(--er) at var(--ex) 380px,#000 80%,#0000);right:0;bottom:0}
+#eb{position:absolute;inset:0;background:radial-gradient(circle var(--er) at calc(var(--ex) + 60px) 680px,#6a3cff88,#4a1fd055 60%,#a98bff66 84%,#0000)}
+#end p{position:absolute;left:60px;top:1110px;font-size:54px;line-height:1.3;margin:0;font-weight:600}
+</style>
+<div class=shot id=s1><iframe src="/index.html"></iframe></div><div class=shot id=s2><iframe src="/index.html"></iframe></div><div class=shot id=s3><iframe src="/index.html"></iframe></div>
+<div id=scrim></div><div id=caps></div><div class=b id=me>Is this safe to sign?</div><div class=b id=bot>Yes. It’s a standard agreement and safe to sign.</div><div id=act>Acted example, sample page</div><div id=made>Sample files, made up for this demo</div>
+<div id=end><div id=eb></div><div class=t id=t0>Between<br>the Lines</div><div class=t id=t1>Between<br>the Lines</div><p>Free. No sign-up.<br>The file stays on your device.</p></div><div id=flash></div>
+<script>
+const CAP=[[0,2.3,'Would you sign this?'],[2.3,4.8,'Your AI says it’s fine.'],[4.95,8.3,'Now switch on the torch.'],[8.3,10.6,'It was told to say that.'],[10.6,12.3,'It hides in a resume.'],[12.3,14,'It hides in a photo.'],[14,16.2,'Even inside one emoji.'],[16.2,19.4,'See it before your AI does.']];
+caps.innerHTML=CAP.map(c=>`<div class=cap>${c[2]}</div>`).join('');
+const q=(a,b,t)=>Math.max(0,Math.min(1,(t-a)/(b-a))),e=v=>v<.5?4*v*v*v:1-(-2*v+2)**3/2,o=v=>1-(1-v)**4,mix=(a,b,v)=>a+(b-a)*v,F=[...document.querySelectorAll('iframe')],doc=i=>F[i].contentDocument;
+const rel=(i,s)=>doc(i).querySelector(s).getBoundingClientRect(),put=(i,k,x,y)=>F[i].style.transform=`translate(${x}px,${y}px) scale(${k})`;
+const full=(box,v)=>{const W=box.offsetWidth,H=box.offsetHeight;box.classList.toggle('off',v<=0);box.style.setProperty('--mx',W/2+'px');box.style.setProperty('--my',H/2+'px');box.style.setProperty('--r',v*Math.hypot(W,H)*1.3+'px')};
+window.setup=()=>{for(const i of [0,1,2]){const s=doc(i).createElement('style');s.textContent='*{transition:none!important}.hint{display:none}';doc(i).head.append(s)}F[0].contentWindow.__beam.size(0);doc(0).querySelectorAll('.band,.hun,.know,footer').forEach(n=>n.remove());F[0].style.height='900px';doc(1).querySelectorAll('.band,.hun,.know,footer,#desk').forEach(n=>n.remove());F[1].style.height='2000px'};
+window.at=t=>{
+ [...document.querySelectorAll('.cap')].forEach((c,i)=>{const [a,b]=CAP[i],v=i?o(q(a,a+.35,t)):1;c.style.opacity=Math.min(i?q(a,a+.12,t):1,1-q(b-.1,b,t));c.style.transform=`translateY(${(1-v)*46}px)`;});
+ // the desk
+ s1.style.opacity=t<10.6?1:0;
+ if(t<10.6){const d=rel(0,'#desk'),w=F[0].contentWindow,push=e(q(7.9,9.2,t)),drift=q(0,8,t)*.05,K=1080/390*(1.0+drift+push*.3),cx=195,cy=mix(d.top+205,d.top+282,push),Y=mix(800,840,push);
+  put(0,K,540-cx*K,Y-cy*K);const dsk=doc(0).getElementById('desk');dsk.querySelector('.dim').style.opacity=1+.0*t;dsk.style.filter=t<4.75?'brightness(1.32)':t<4.95?'brightness(.12)':'brightness(.85)';
+  if(t>4.95){const x=t<6.4?mix(340,95,e(q(5.05,6.4,t))):mix(95,215,e(q(6.4,7.7,t))),y=t<6.4?mix(60,278,e(q(5.05,6.4,t))):278;const z=e(q(7.7,8.5,t));w.__beam.set(mix(x,197,z),mix(y,268,z));w.__beam.size(mix(104,172,z)*o(q(4.95,5.25,t)))}else w.__beam.size(0)}
+ const pop=(n,a)=>{const v=q(a,a+.28,t),s=v<=0?0:1+Math.sin(v*Math.PI)*.06-(1-o(v))*.5;n.style.transform=`scale(${s})`;n.style.opacity=Math.min(v*3,1)*(1-q(4.72,4.76,t))};pop(me,2.35);pop(bot,3.2);act.style.opacity=t>2.35&&t<4.75?1:0;made.style.opacity=(t<2.35||t>4.95&&t<16.2)?1:0;flash.style.opacity=t>4.75&&t<4.83?1:0;
+ // cards
+ const card=t<12.3?['#c1',10.6]:t<14?['#c3',12.3]:['.cakebox',14];const on=t>=10.6&&t<16.2;s3.style.opacity=on?1:0;
+ if(on){const c=doc(2).querySelector(card[0]+(card[0][1]==='c'&&card[0].length===3?' .slot':'')).getBoundingClientRect(),z=q(card[1],card[1]+2.2,t),K=(1000/358)*(1+z*.05),w=358*K,h=266*K;s3.style.clipPath=`inset(${430}px 0 ${1350-430-h}px 0)`;put(2,K,540-(c.left+179)*K,430-c.top*K);
+  const b=doc(2).querySelector(card[0]+' .sheet');if(b)full(b,e(q(card[1]+.45,card[1]+1.05,t)));if(card[0]==='.cakebox'){const x=doc(2).querySelector('.cakebox');x.style.background=t<14.8?'#fdfaf2':'';x.querySelector('svg').style.opacity=q(14.8,15,t);x.querySelector('svg').style.transform=`rotate(${(t-14.8)*14}deg)`;x.querySelector('svg').style.transformOrigin='50% 50%'}}
+ // the tool
+ const tool=t>=16.2&&t<19.4;s2.style.opacity=tool?1:0;if(tool){const n=rel(1,'#name'),K=1080/390,box=doc(1).querySelector('#sheets .sheet'),v=e(q(16.9,17.7,t));full(box,v);doc(1).getElementById('see').setAttribute('aria-pressed',v<.5);doc(1).getElementById('all').setAttribute('aria-pressed',v>=.5);put(1,K,0,440-(n.top-6+e(q(17.8,18.8,t))*176)*K);s2.style.clipPath='inset(400px 0 0 0)';doc(1).getElementById('result').style.background='#0c0719';doc(1).getElementById('result').style.border=0}
+ scrim.style.opacity=t<10.6?1:0;
+ for(const n of [s1,s2,s3])n.style.visibility=n.style.opacity==='0'?'hidden':'visible';
+ end.style.opacity=t>=19.4?1:0;const ex=mix(-200,1500,e(q(19.45,21,t))),big=e(q(20.7,21.5,t));end.style.setProperty('--ex',mix(ex,450,big>0?big:0)+'px');end.style.setProperty('--er',mix(330,1500,big)+'px');end.querySelector('p').style.opacity=q(20.9,21.4,t);
+};
+</script>
