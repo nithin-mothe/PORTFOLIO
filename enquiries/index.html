@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Enquiry sorter</title>
+<meta name="claude:search" content="A working automation sample for a made-up moving company. A visitor presses one button and a messy inbox becomes a tidy job sheet, with urgency, guide prices and a written first reply for each message, then can type a message of their own to test it. Cardboard-brown page with a drawn van. Inbox automation demo, lead sorting, email triage.">
+<meta name="description" content="A working sample: messy customer messages become a tidy sheet with replies ready to send.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700&family=Barlow:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--box:#dda568;--dark:#17343a;--teal:#0b625f;--ink:#1c2426;--soft:#5b6567;--red:#b8321f;--line:#e2dcd2;--paper:#fff}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Condensed",Barlow,sans-serif;font-weight:700;line-height:1.04;margin:0}h1{font-size:clamp(40px,6.4vw,64px)}h2{font-size:clamp(30px,4.4vw,42px)}h3{font-size:24px}p{margin:0}
+.w{max-width:1200px;margin:auto;padding-inline:max(16px,4vw)}
+.bar{background:var(--dark);color:#fff;font-size:14px}.bar .w{padding-block:9px}
+.top{background:var(--box);overflow:hidden}.top .w{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:28px;align-items:end}
+.top .t{padding-block:clamp(28px,5vw,64px)}.top p{font-size:19px;max-width:32em;margin-top:14px}.top svg{display:block;width:100%;height:auto}
+.b{font:700 17px Barlow,sans-serif;min-height:50px;padding:12px 22px;border-radius:8px;border:0;background:var(--teal);color:#fff;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}.b:disabled{opacity:.55;cursor:default}.b.two{background:#fff;color:var(--teal);box-shadow:inset 0 0 0 2px var(--teal)}
+:focus-visible{outline:3px solid #d9480f;outline-offset:2px}
+section{padding-block:clamp(36px,6vw,72px)}.lead{color:var(--soft);margin-top:8px;max-width:44em}
+.work{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.4fr);gap:28px;align-items:start}
+.hd{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+#inbox{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+#inbox details{background:#f7f2ea;border-radius:10px}#inbox .un details{background:#fbe6cc}#inbox .now details{outline:3px solid var(--teal)}
+#inbox summary{padding:12px 14px;cursor:pointer;list-style:none}#inbox summary::-webkit-details-marker{display:none}
+#inbox b{display:flex;justify-content:space-between;gap:8px}#inbox small{font-size:14px;font-weight:400;color:var(--soft);flex:none}
+#inbox .pre{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:16px;color:var(--soft)}#inbox [open] .pre{display:none}#inbox p{padding:0 14px 14px;white-space:pre-wrap;overflow-wrap:anywhere}
+#tally{display:flex;flex-wrap:wrap;gap:6px 26px;font-weight:600;margin-bottom:12px}#tally strong{font:700 34px/1 "Barlow Condensed";margin-inline-end:7px}
+#rows{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+.row{border:2px solid var(--line);border-radius:12px;overflow:hidden}.row.fresh{border-color:var(--teal)}
+.row summary{list-style:none;cursor:pointer;padding:14px 16px;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}.row h3{flex:1 1 150px}.row summary::-webkit-details-marker{display:none}
+.tag{border-radius:6px;font-weight:700;font-size:15px;padding:4px 0;width:88px;text-align:center;background:#e9eeec;color:var(--dark)}.tag.Now{background:var(--red);color:#fff}.tag.Today{background:#f2b04a;color:#2b1a00}
+.row h3 small{font:400 16px Barlow;color:var(--soft)}.row .facts{flex:1 0 100%;font-size:16px;overflow-wrap:anywhere}.row .see{font-weight:700;color:var(--teal);font-size:15px}
+.reply{background:#f1f6f4;padding:14px 16px;white-space:pre-wrap;overflow-wrap:anywhere}.reply em{display:block;font-style:normal;font-weight:700;font-size:15px;color:var(--teal);margin-bottom:6px}
+.empty{border:2px dashed var(--line);border-radius:12px;padding:26px;color:var(--soft)}
+.note{font-size:14px;color:var(--soft);margin-top:14px}
+.own{background:var(--dark);color:#fff}.own .lead{color:#c8d6d6}.own form{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:16px;margin-top:22px;align-items:start}
+.own label{font-weight:600;display:grid;gap:6px}.own input,.own textarea{font:16px/1.45 Barlow;width:100%;border:0;border-radius:8px;padding:13px;background:#fff;color:var(--ink)}.own textarea{min-height:130px;resize:vertical}.own .l{display:grid;gap:16px}.own .b{background:var(--box);color:#231405;justify-self:start}
+.rules{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px;margin-top:22px}.rules p{color:var(--soft);margin-top:6px}
+footer{background:var(--box);padding-block:40px}footer p{margin-top:10px;max-width:46em}footer a{color:inherit;font-weight:700;overflow-wrap:anywhere}
+@media(max-width:860px){.top .w,.work,.own form,.rules{grid-template-columns:minmax(0,1fr)}.top .t{padding-block:28px 0}.top svg{max-width:460px;margin:auto}#inbox{max-height:360px;overflow-y:auto;border-block:2px solid var(--line);padding-block:8px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="bar"><div class="w">Sample automation by Nithin Mothe. The company and the messages are made up, the sorting is real.</div></div>
+<main>
+<div class="top"><div class="w"><div class="t"><h1>A messy inbox in, a job sheet and replies out</h1><p>Eight messages reached a moving company overnight. Two are done. Press the button and watch the other six get read, sorted and answered.</p></div>
+<svg viewBox="0 0 520 300" role="img" aria-label="A moving van with cardboard boxes stacked beside it">
+<rect x="0" y="262" width="520" height="38" fill="#c98f52"/>
+<path d="M150 78h226v184H150z" fill="#fff"/><path d="M150 78h226v26H150z" fill="#e6efed"/><path d="M376 128h62q12 0 18 12l30 56q6 10 6 22v44H376z" fill="#0b625f"/><path d="M392 144h42q7 0 11 7l22 43h-75z" fill="#cfe8ee"/><path d="M418 144h16q7 0 11 7l22 43h-24z" fill="#a9d1db"/>
+<path d="M150 210h226v30H150z" fill="#0b625f"/><path d="M394 212h22" stroke="#fff" stroke-width="5" stroke-linecap="round"/><path d="M480 222h12v18h-12z" fill="#ffd98a"/><path d="M144 246h352v16H144z" fill="#17343a"/>
+<text x="263" y="172" text-anchor="middle" font-family="Barlow Condensed,sans-serif" font-weight="700" font-size="50" fill="#17343a">Two Van</text>
+<g fill="#1c2426"><circle cx="212" cy="262" r="30"/><circle cx="430" cy="262" r="30"/></g><g fill="#d5dcdc"><circle cx="212" cy="262" r="13"/><circle cx="430" cy="262" r="13"/></g>
+<path d="M18 186h96v78H18z" fill="#b97a3b"/><path d="M88 186h26v78H88z" fill="#a2672d"/><path d="M58 186h15v78H58z" fill="#e8c48f"/><path d="M34 120h72v66H34z" fill="#c88a49"/><path d="M86 120h20v66H86z" fill="#af7335"/><path d="M62 120h13v66H62z" fill="#f0d3a5"/><path d="M42 172v-14m-5 5 5-6 5 6" stroke="#6b431a" stroke-width="3" fill="none" stroke-linecap="round"/>
+</svg></div></div>
+
+<section id="work"><div class="w work">
+  <div><div class="hd"><h2>Inbox</h2><button class="b" id="run" type="button"></button></div><ul id="inbox"></ul></div>
+  <div id="sheet"><div class="hd"><h2>Job sheet</h2><button class="b two" id="copy" type="button">Copy for a spreadsheet</button></div><div id="tally" aria-live="polite"></div><div id="rows"></div>
+  <p class="note">Nothing is sent from this sample. In real use the replies wait for your OK, or go out by themselves, whichever you choose.</p></div>
+</div></section>
+
+<section class="own"><div class="w"><h2>Now try to confuse it</h2><p class="lead">Write to the moving company the way a real customer would. Leave something out on purpose. It stays in your browser.</p>
+<form id="own"><label for="who">Name, if you like<input id="who" maxlength="40" autocomplete="off"></label><div class="l"><label for="body">Message<textarea id="body" maxlength="600" required>Hi, I need to move a 2 bed flat from Linden to Fairhill next Friday. How much would it be?</textarea></label><button class="b" type="submit">Send and sort</button></div></form></div></section>
+
+<section><div class="w"><h2>What it does with each message</h2><div class="rules">
+<div><h3>Pulls out the facts</h3><p>Name, phone, moving date, places and home size, in whatever order the customer wrote them.</p></div>
+<div><h3>Decides what comes first</h3><p>Complaints go to the top, then moves within a week. Junk never reaches the sheet, and repeats join the row they belong to.</p></div>
+<div><h3>Writes the first reply</h3><p>With a guide price when it can give one, asking only for what is missing.</p></div></div></div></section>
+</main>
+<footer><div class="w"><h2>Which inbox would you hand over?</h2><p>This is a sample by Nithin Mothe. The same idea can be built on Gmail, WhatsApp, web forms, Google Sheets or a CRM. This one sorts by written rules inside the page. A client version can add an AI model for longer or messier messages.</p><p>Email <a href="mailto:mothenithin019@gmail.com?subject=Automating%20our%20inbox">mothenithin019@gmail.com</a></p></div></footer>
+<script src="sort.js"></script>
+<script>
+{
+const $ = id => document.getElementById(id), now = new Date();
+const el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x !== undefined) e.textContent = x; return e; };
+let msgs, rows, fresh = null, busy = false;
+const rank = { Now: 0, Today: 1, 'This week': 2, None: 3 };
+function draw(active) {
+  const un = msgs.filter(m => !m.done);
+  $('inbox').replaceChildren(...[...un, ...msgs.filter(m => m.done)].map(m => {
+    const li = el('li', (m.done ? '' : 'un') + (m.id === active ? ' now' : '')), d = el('details'), s = el('summary'), b = el('b', '', m.name || m.email || 'No name');
+    b.append(el('small', '', m.id === active ? 'Reading' : m.done || 'New')); s.append(b, el('span', 'pre', m.text)); d.append(s, el('p', '', m.text)); li.append(d); return li; }));
+  $('run').textContent = un.length ? 'Sort ' + un.length + ' new' : 'Start over'; $('run').disabled = busy;
+  const real = rows.filter(r => r.kind !== 'Junk'), n = (k, t) => { const s = el('span'); s.append(el('strong', '', k), t); return s; };
+  $('tally').replaceChildren(n(real.length, 'to answer'), n(real.filter(r => r.when === 'Now' || r.when === 'Today').length, 'need you today'), n(rows.length - real.length, 'junk'), n(rows.reduce((a, r) => a + (r.merged || 0), 0), 'merged'));
+  $('rows').replaceChildren(...real.slice().sort((a, b) => rank[a.when] - rank[b.when]).map(r => {
+    const d = el('details', 'row' + (r === fresh ? ' fresh' : '')), s = el('summary'), h = el('h3', '', (r.name || r.email || 'No name') + ' '); h.append(el('small', '', r.kind)); d.open = r === fresh && !busy;
+    const facts = [r.date && nice(new Date(r.date)), r.from && r.to ? r.from + ' to ' + r.to : r.from ? 'from ' + r.from : r.to ? 'to ' + r.to : '', r.home, r.guide && 'guide $' + r.guide, r.phone, r.missing && r.missing.length && 'missing: ' + r.missing.join(', '), r.merged && 'updated by a second message'].filter(Boolean).join(' · ');
+    s.append(el('span', 'tag ' + r.when, r.when), h, el('span', 'see', 'Read the reply'), el('span', 'facts', facts || 'No details given'));
+    const p = el('div', 'reply'); p.append(el('em', '', 'Reply, ready to send'), r.draft); d.append(s, p); return d; }));
+  if (!real.length) $('rows').append(el('div', 'empty', 'Nothing sorted yet.'));
+}
+function sortOne(m) { const r = addTo(rows, m, now); m.done = r.merged ? 'Merged' : r.row.kind; fresh = r.row; }
+function reset() { msgs = samples(now); rows = []; msgs.filter(m => m.old).forEach(sortOne); fresh = null; draw(); }
+const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
+function run() {
+  const next = msgs.find(m => !m.done); if (!next) { busy = false; draw(); if (matchMedia('(max-width:860px)').matches) $('sheet').scrollIntoView(); return; }
+  busy = true; draw(next.id);
+  const go = () => { sortOne(next); draw(); run(); };
+  if (calm) go(); else setTimeout(go, 650);
+}
+$('run').onclick = () => { if (busy) return; if (msgs.some(m => !m.done)) run(); else reset(); };
+$('own').onsubmit = e => { e.preventDefault(); if (busy) return; const m = { id: Date.now(), name: $('who').value.trim(), email: '', text: $('body').value.trim() }; if (!m.text) return; msgs.unshift(m); sortOne(m); draw();
+  const t = $('rows').querySelector('.fresh') || $('work'); if (rows[rows.length - 1].kind === 'Junk' && fresh.kind === 'Junk') $('inbox').scrollIntoView(); else t.scrollIntoView({ block: 'center' }); };
+$('copy').onclick = async () => { const b = $('copy'); try { await navigator.clipboard.writeText(csv(rows)); b.textContent = 'Copied'; } catch { b.textContent = 'Copying was blocked'; } setTimeout(() => b.textContent = 'Copy for a spreadsheet', 1800); };
+const hot = window.claude && window.claude.hot;
+function start(d) { if (d && d.msgs) { msgs = d.msgs; rows = d.rows; $('who').value = d.who; $('body').value = d.body; draw(); } else reset(); }
+if (hot && hot.snapshot) hot.snapshot(() => ({ msgs, rows, who: $('who').value, body: $('body').value }));
+if (hot && hot.ready) hot.ready(start); else start(hot && hot.data);
+}
+</script>
+</body>
+</html>

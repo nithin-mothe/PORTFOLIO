@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Puddle and Comb</title>
+<meta name="claude:search" content="A sample website for a made-up dog groomer, with a booking assistant that really takes bookings. A visitor chats to book, move or cancel a visit, and sees the shop's diary, booking slip and customer texts fill in beside the chat. Bright yellow page with a drawn dog in a bathtub, a price calculator and opening hours. Small business website demo, chatbot demo.">
+<meta name="description" content="A working sample: a dog groomer's website whose assistant takes bookings. The business is made up.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--sun:#ffd54a;--ink:#2b1d14;--soft:#6a5648;--tile:#cdebf7;--red:#c93a22;--paper:#fffdf7;--line:#e8dcc6}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.logo{font-family:"Lilita One",Nunito,sans-serif;font-weight:400;line-height:1.08;margin:0}
+h2{font-size:clamp(30px,5vw,44px)}h3{font-size:22px}p{margin:0}a{color:inherit}
+.w{max-width:1180px;margin:auto;padding-inline:max(16px,4vw)}
+.bar{background:var(--ink);color:#fff;font-size:14px}.bar .w{padding-block:9px}
+header .w{display:flex;align-items:center;justify-content:space-between;gap:12px 24px;flex-wrap:wrap;padding-block:16px}
+.logo{font-size:25px;text-decoration:none}
+nav{display:flex;gap:4px 20px;flex-wrap:wrap}nav a{font-weight:800;text-decoration:none;padding-block:10px}nav a:hover{text-decoration:underline}
+.hero{background:var(--sun);overflow:hidden}
+.hero .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:24px;align-items:end}
+.hero .txt{padding-block:clamp(28px,6vw,88px)}
+h1{font-size:clamp(42px,7vw,68px)}.hero p{font-size:19px;max-width:30em;margin-top:16px}
+.hero svg{display:block;width:100%;height:auto}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.b{font:800 17px Nunito,sans-serif;min-height:50px;padding:12px 22px;border-radius:14px;border:0;background:var(--red);color:#fff;text-decoration:none;cursor:pointer;display:inline-flex;align-items:center}
+.b.two{background:#fff;color:var(--ink)}
+:focus-visible{outline:3px solid #1467a8;outline-offset:2px}
+section{padding-block:clamp(44px,7vw,84px)}
+.lead{color:var(--soft);max-width:42em;margin-top:10px}
+/* booking */
+#book{background:var(--tile)}#book .lead{color:#33505c}
+.desk{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:24px;margin-top:28px;align-items:start}
+.card{background:#fff;border-radius:22px;padding:18px}
+.chat{display:flex;flex-direction:column;height:600px;padding:0;overflow:hidden}
+.chat .top{padding:14px 18px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:10px}
+.top button{font:800 15px Nunito;background:none;border:0;color:var(--soft);text-decoration:underline;min-height:44px;cursor:pointer}
+#log{flex:1;overflow-y:auto;padding:16px 18px;display:flex;flex-direction:column;gap:9px;overscroll-behavior:contain}
+.m{max-width:86%;padding:10px 14px;border-radius:18px;background:#f3ecdf;align-self:flex-start;border-bottom-left-radius:5px;overflow-wrap:anywhere}
+.m.me{background:#1467a8;color:#fff;align-self:flex-end;border-radius:18px 18px 5px 18px}
+.m.wait{color:var(--soft)}
+#chips{display:flex;flex-wrap:wrap;gap:8px;padding:0 18px 12px}
+#chips button{font:800 15px/1.25 Nunito;border:2px solid #1467a8;color:#0f5288;background:#fff;border-radius:22px;padding:9px 14px;min-height:44px;cursor:pointer;text-align:start}
+#say{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line)}
+#say input{flex:1;font:16px Nunito;border:2px solid var(--line);border-radius:14px;padding:0 14px;min-height:50px;color:var(--ink);background:#fff}
+.shop{display:grid;gap:16px}
+.shop h3{margin-bottom:12px}
+#slip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 14px;margin:0}
+#slip dt{font-size:14px;color:var(--soft)}#slip dd{margin:0;font-weight:800;overflow-wrap:anywhere;min-height:26px;border-bottom:2px dotted var(--line)}
+#slip .on{border-bottom-color:var(--red)}
+.day{display:grid;grid-template-columns:92px repeat(5,minmax(0,1fr));gap:5px;margin-top:6px;align-items:center;font-size:14px}
+.day b{font-size:15px}.day span{border-radius:9px;padding:5px 3px;text-align:center;background:#f3ecdf;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.day .free{background:#fff;box-shadow:inset 0 0 0 1.5px var(--line);color:var(--soft)}.day .new{background:var(--red);color:#fff;font-weight:800}
+.day.head span{background:none;color:var(--soft);padding-block:0}
+#out{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+#out li{border-radius:14px;background:#f3ecdf;padding:11px 14px;font-size:16px;overflow-wrap:anywhere}#out li.alert{background:#ffe2da}
+#out b{display:block;font-size:14px;color:var(--soft)}#out .alert b{color:#8f2412}
+.note{font-size:14px;color:var(--soft);margin-top:12px}
+/* prices */
+.price{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:28px;margin-top:28px}
+fieldset{border:0;padding:0;margin:0 0 20px}legend{font-weight:800;margin-bottom:8px;padding:0}
+.opt{display:flex;flex-wrap:wrap;gap:8px}.opt label{position:relative;cursor:pointer}
+.opt input{position:absolute;opacity:0;inset:0}.opt span{display:block;border:2px solid var(--line);border-radius:14px;padding:11px 16px;font-weight:800;background:#fff}
+.opt input:checked+span{background:var(--ink);border-color:var(--ink);color:#fff}.opt input:focus-visible+span{outline:3px solid #1467a8;outline-offset:2px}
+.total{background:var(--sun);border-radius:22px;padding:24px;align-self:start}.total strong{font:400 72px/1 "Lilita One",sans-serif;display:block}.total p{margin-block:8px 18px}
+/* visit */
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px;margin-top:26px}.steps p{color:var(--soft);margin-top:6px}
+.sun{background:var(--sun)}.info{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px}
+.info ul{list-style:none;padding:0;margin:14px 0 0}.info li{display:flex;justify-content:space-between;gap:16px;padding:9px 0;border-bottom:2px solid #e3b826;font-weight:600}
+details{border-bottom:2px solid #e3b826;padding-block:4px}summary{font-weight:800;padding:11px 0;cursor:pointer}details p{padding-bottom:12px}
+footer{background:var(--ink);color:#fff;padding-block:44px}footer h2{font-size:30px}footer p{margin-top:10px;max-width:44em;color:#eadfd2}footer a{color:#fff;font-weight:800;overflow-wrap:anywhere}
+@media(max-width:860px){.hero .w,.desk,.price,.info,.steps{grid-template-columns:minmax(0,1fr)}.hero .txt{padding-block:32px 0}.hero svg{max-width:520px;margin:auto}.chat{height:min(620px,86vh)}}
+@media(max-width:520px){.day{grid-template-columns:repeat(5,minmax(0,1fr))}.day b{grid-column:1/span 5;grid-row:1;margin-top:6px}nav{gap:0 16px}nav a{font-size:16px}.day.head{display:none}#slip{grid-template-columns:repeat(2,minmax(0,1fr))}.card{padding:15px}.chat{padding:0}}
+.day i{font-style:normal;display:block;font-size:13px;line-height:1.2}@media(min-width:521px){.day i{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="bar"><div class="w">Sample website by Nithin Mothe. The shop is made up, the booking assistant works.</div></div>
+<header><div class="w"><a class="logo" href="#top">Puddle and Comb</a><nav><a href="#book">Book</a><a href="#prices">Prices</a><a href="#visit">Your visit</a><a href="#find">Find us</a></nav></div></header>
+<main id="top">
+<div class="hero"><div class="w">
+  <div class="txt"><h1>Clean dogs, calm visits</h1><p>One dog at a time, one groomer from start to finish. Book in the chat at any hour, even when the shop is shut.</p>
+  <div class="btns"><a class="b" href="#book">Book a visit</a><a class="b two" href="#prices">See prices</a></div></div>
+  <svg viewBox="0 0 560 440" role="img" aria-label="A happy brown dog sitting in a bathtub full of foam">
+    <defs><linearGradient id="tub" x1="0" x2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#d5e6ee"/></linearGradient><radialGradient id="bub" cx=".35" cy=".3"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#bfe6f5"/></radialGradient></defs>
+    <circle cx="290" cy="215" r="205" fill="#ffe58a"/>
+    <path d="M470 330V120q0-34-34-34t-34 34v16" fill="none" stroke="#8fa9b5" stroke-width="18" stroke-linecap="round"/><path d="M388 136h28l8 18h-44z" fill="#6f8b98"/>
+    <path d="M402 172q-9 15 0 20 9-5 0-20z" fill="#5bb4dc"/>
+    <!-- body -->
+    <path d="M190 340q-6-110 90-112 96 2 92 112z" fill="#a8662f"/><path d="M240 340q0-76 42-78 42 2 42 78z" fill="#f4dcb4"/>
+    <!-- head -->
+    <path d="M196 118q-62 0-66 78-2 44 28 52 30 4 44-58z" fill="#6f3f1b"/><path d="M366 118q62 0 66 78 2 44-28 52-30 4-44-58z" fill="#5f3415"/>
+    <path d="M281 82q88 0 92 84 2 92-92 92t-92-92q4-84 92-84z" fill="#b87236"/><path d="M281 82q88 0 92 84 2 92-92 92 62-22 62-92 0-62-62-84z" fill="#a3602a"/>
+    <path d="M281 90q18 0 18 46 0 24 26 40 22 16 12 42-16 34-56 34t-56-34q-10-26 12-42 26-16 26-40 0-46 18-46z" fill="#f4dcb4"/>
+    <circle cx="240" cy="160" r="13" fill="#2b1d14"/><circle cx="322" cy="160" r="13" fill="#2b1d14"/><circle cx="244" cy="155" r="4.5" fill="#fff"/><circle cx="326" cy="155" r="4.5" fill="#fff"/>
+    <path d="M224 134q14-12 28-5M310 129q14-7 28 5" stroke="#6f3f1b" stroke-width="6" stroke-linecap="round" fill="none"/>
+    <path d="M262 222h38v22q0 21-19 21t-19-21z" fill="#f2553d"/><path d="M281 224v22" stroke="#c93a22" stroke-width="4" stroke-linecap="round"/>
+    <path d="M281 206q0 20-24 20-14 0-20-9M281 206q0 20 24 20 14 0 20-9" fill="none" stroke="#2b1d14" stroke-width="6" stroke-linecap="round"/>
+    <path d="M258 188q0-13 23-13t23 13q0 19-23 19t-23-19z" fill="#2b1d14"/><path d="M267 183q6-4 13-3" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".7"/>
+    <!-- foam hat -->
+    <g fill="#d9eef7"><circle cx="240" cy="92" r="25"/><circle cx="322" cy="92" r="24"/><circle cx="283" cy="80" r="34"/></g><g fill="#fff"><circle cx="236" cy="86" r="23"/><circle cx="316" cy="86" r="22"/><circle cx="277" cy="70" r="33"/><circle cx="292" cy="46" r="18"/></g>
+    <!-- tub -->
+    <path d="M118 338h336q-4 90-70 90H188q-66 0-70-90z" fill="url(#tub)"/><path d="M400 338h54q-4 90-70 90h-40q52-14 56-90z" fill="#b9d3df"/>
+    <g fill="#d9eef7"><circle cx="150" cy="322" r="28"/><circle cx="212" cy="318" r="34"/><circle cx="350" cy="318" r="34"/><circle cx="416" cy="322" r="28"/><circle cx="284" cy="326" r="32"/></g>
+    <g fill="#fff"><circle cx="140" cy="316" r="24"/><circle cx="184" cy="310" r="28"/><circle cx="236" cy="314" r="27"/><circle cx="330" cy="312" r="28"/><circle cx="382" cy="312" r="26"/><circle cx="428" cy="320" r="20"/><circle cx="284" cy="320" r="26"/></g>
+    <rect x="96" y="328" width="380" height="24" rx="12" fill="#fff"/><rect x="96" y="342" width="380" height="10" rx="5" fill="#b9d3df"/>
+    <path d="M214 336q0-20 20-20t20 20v10h-40zM312 336q0-20 20-20t20 20v10h-40z" fill="#a8662f"/><path d="M228 334v10M240 334v10M326 334v10M338 334v10" stroke="#6f3f1b" stroke-width="4" stroke-linecap="round"/>
+    <g fill="url(#bub)" stroke="#fff" stroke-width="3"><circle cx="110" cy="110" r="22"/><circle cx="78" cy="196" r="13"/><circle cx="160" cy="52" r="12"/><circle cx="500" cy="60" r="15"/><circle cx="516" cy="250" r="20"/></g>
+    <rect x="60" y="426" width="450" height="14" rx="7" fill="#e3b826"/>
+  </svg>
+</div></div>
+
+<section id="book"><div class="w">
+  <h2>Book in the chat</h2><p class="lead">Ask in your own words, change your mind halfway, or ask for a person. The shop's side of the counter is shown next to it and fills in as you talk.</p>
+  <div class="desk">
+    <div class="card chat"><div class="top"><h3>Ask Puddle and Comb</h3><button id="again" type="button">Start over</button></div>
+      <div id="log" role="log" aria-live="polite" tabindex="0" aria-label="Conversation"></div><div id="chips"></div>
+      <form id="say"><input id="msg" autocomplete="off" maxlength="200" aria-label="Your message" placeholder="Type a message"><button class="b" type="submit">Send</button></form></div>
+    <div class="shop">
+      <div class="card"><h3>Booking slip</h3><dl id="slip"></dl></div>
+      <div class="card"><h3>The shop's diary</h3><div id="diary"></div></div>
+      <div class="card"><h3>Texts and alerts it writes</h3><ul id="out"></ul><p class="note">Shown here only. This sample sends nothing, and what you type stays in your browser.</p></div>
+    </div>
+  </div>
+</div></section>
+
+<section id="prices"><div class="w">
+  <h2>What will it cost?</h2>
+  <div class="price"><form id="calc">
+    <fieldset><legend>Your dog needs</legend><div class="opt" id="svc"></div></fieldset>
+    <fieldset id="sizes"><legend>Your dog is</legend><div class="opt" id="siz"></div></fieldset></form>
+    <div class="total" aria-live="polite"><strong id="sum"></strong><p id="why"></p><button class="b" id="go" type="button">Find a time for this</button></div></div>
+</div></section>
+
+<section id="visit" style="padding-top:0"><div class="w"><h2>How a visit goes</h2><div class="steps">
+  <div><h3>A slow hello</h3><p>Ten minutes to sniff the room and meet the groomer before any water runs.</p></div>
+  <div><h3>Bath, dry, trim</h3><p>Warm water, plain oat shampoo and a quiet dryer. We stop for breaks when your dog asks.</p></div>
+  <div><h3>A text when ready</h3><p>You get a message fifteen minutes before pick-up, with a note on how it went.</p></div></div></div></section>
+
+<section id="find" class="sun"><div class="w info">
+  <div><h2>Find us</h2><p class="lead" style="color:inherit">14 Canal Row, with two parking spaces behind the shop.</p><ul id="hours"></ul></div>
+  <div><h2>Good to know</h2><div style="margin-top:10px">
+    <details open><summary>What if my dog is nervous?</summary><p>Tell the assistant. It will ask a groomer to ring you before anything is booked.</p></details>
+    <details><summary>Can I move a booking?</summary><p>Yes, free of charge up to 24 hours before.</p></details>
+    <details><summary>Do puppies need vaccinations first?</summary><p>Yes. They can come two weeks after their second one.</p></details></div></div>
+</div></section>
+</main>
+<footer><div class="w"><h2>Want this for your business?</h2>
+  <p>This page is a sample by Nithin Mothe. The shop, address and diary are made up. The assistant follows written rules, so it never invents a price or a free time. It can be connected to your real calendar, texts and an AI model.</p>
+  <p>Email <a href="mailto:mothenithin019@gmail.com?subject=A%20website%20with%20a%20booking%20assistant">mothenithin019@gmail.com</a></p></div></footer>
+<script src="agent.js"></script>
+<script>
+{
+const $ = id => document.getElementById(id), now = () => new Date();
+const FIRST = { say: ['Hello! What does your dog need? I can book a visit, check a price or get someone to ring you.'], chips: ['Full groom for my cockapoo on Saturday', 'How much is a bath for a labrador?', 'My dog bites, can you still wash him?'] };
+const SIDE = "See the shop's side";
+let st, log, out, chips, busy = 0;
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; };
+const slow = !matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+function reset() { st = newState(); log = FIRST.say.map(t => ['bot', t]); chips = FIRST.chips; out = []; busy++; draw(); }
+function drawChat(waiting) {
+  const L = $('log'); L.replaceChildren(...log.map(([w, t]) => el('div', 'm' + (w === 'me' ? ' me' : ''), t)));
+  if (waiting) L.append(el('div', 'm wait', 'Typing'));
+  L.scrollTop = L.scrollHeight;
+  $('chips').replaceChildren(...(waiting ? [] : chips).map(c => { const b = el('button', '', c); b.type = 'button'; b.onclick = () => c === SIDE ? document.querySelector('.shop').scrollIntoView() : send(c); return b; }));
+}
+function drawShop() {
+  const lastB = st.bookings[st.bookings.length - 1], f = st.f.service || st.f.day || st.f.dog || !lastB ? st.f : lastB;
+  const s = f.service && SHOP.services[f.service], cost = s && (s.flat || f.size) ? '$' + price(f.service, f.size) : '';
+  const rows = [['Visit', s && s.name], ['Dog', [f.dog, needsSize(f.service) && f.size ? f.size : ''].filter(Boolean).join(', ')], ['Price', cost], ['When', [f.day && dayName(f.day), f.time && clock(f.time)].filter(Boolean).join(', ')], ['Owner', f.owner], ['Contact', f.phone]];
+  $('slip').replaceChildren(...rows.map(([k, v]) => { const d = el('div'); d.append(el('dt', '', k), el('dd', v ? 'on' : '', v || '')); return d; }));
+  const days = []; for (let i = 0; days.length < 5 && i < 40; i++) { const d = iso(addDays(now(), i)); if (!closedWhy(d) && (i || now().getHours() < 15)) days.push(d); }
+  for (const b of st.bookings) if (!days.includes(b.day)) { days.pop(); days.push(b.day); }
+  const head = el('div', 'day head'); head.append(el('b', '', ''), ...SHOP.slots.map(t => el('span', '', clock(t).replace(/:00/, ''))));
+  $('diary').replaceChildren(head, ...[...new Set(days)].sort().map(d => { const r = el('div', 'day'); r.append(el('b', '', dayName(d).replace(/^(\w{3})\w*/, '$1')), ...SHOP.slots.map(t => { const who = takenBy(st, d, t), mine = st.bookings.some(b => b.day === d && b.time === t), c = el('span', mine ? 'new' : who ? '' : 'free'); c.append(el('i', '', clock(t).replace(/:00/, '')), who || 'Free'); return c; })); return r; }));
+  $('out').replaceChildren(...(out.length ? out : [{ h: 'Nothing yet', t: 'Book a visit or ask for a person, and the text or alert appears here.' }]).slice(0, 5).map(o => { const li = el('li', o.a ? 'alert' : ''); li.append(el('b', '', o.h), o.t); return li; }));
+}
+function draw() { drawChat(); drawShop(); }
+function handle(e) {
+  const b = e.b, first = b && b.owner.split(' ')[0];
+  if (e.type === 'booked' || e.type === 'moved') {
+    const before = iso(addDays(toDate(b.day), -1));
+    out = out.filter(o => o.id !== b.id);
+    if (before > iso(now())) out.unshift({ id: b.id, h: 'Reminder, set for ' + dayName(before) + ' at 9:00 AM', t: 'Hi ' + first + ', ' + b.dog + ' is booked for tomorrow at ' + clock(b.time) + '. Reply here if you need to move it.' });
+    out.unshift({ id: b.id, h: 'Confirmation to ' + b.phone, t: 'Hi ' + first + ', ' + b.dog + "'s " + SHOP.services[b.service].name.toLowerCase() + ' is ' + (e.type === 'moved' ? 'moved to ' : 'booked for ') + dayName(b.day) + ' at ' + clock(b.time) + '. $' + b.price + ', paid in the shop.' });
+  } else if (e.type === 'cancel') { out = out.filter(o => o.id !== b.id); out.unshift({ h: 'Cancellation to ' + b.phone, t: 'Hi ' + first + ', ' + b.dog + "'s visit on " + dayName(b.day) + ' is cancelled. There is nothing to pay.' }); }
+  else if (e.type === 'ticket') out.unshift({ a: 1, tk: 1, h: (e.urgent ? 'Urgent for the shop: ' : 'For the shop: ') + e.why, t: '"' + e.text + '"' + (e.phone ? ' Ring ' + e.phone + '.' : ' No number yet.') });
+  else if (e.type === 'ticketPhone') { const o = out.find(o => o.tk); if (o) o.t = o.t.replace(' No number yet.', ' Ring ' + e.phone + '.'); }
+}
+function send(text) {
+  text = text.trim(); if (!text) return;
+  log.push(['me', text]); const mine = ++busy; drawChat(true);
+  const r = respond(st, text, now()); r.events.forEach(handle);
+  const show = () => { r.say.forEach(s => log.push(['bot', s])); chips = r.events.length && matchMedia('(max-width:860px)').matches ? [SIDE, ...r.chips] : r.chips; if (mine === busy) draw(); };
+  if (slow) setTimeout(show, 450); else show();
+}
+$('say').onsubmit = e => { e.preventDefault(); const i = $('msg'); send(i.value); i.value = ''; };
+$('again').onclick = reset;
+
+const pick = (name, opts, on) => opts.map(([v, t]) => { const l = el('label'), i = el('input'); i.type = 'radio'; i.name = name; i.value = v; i.id = name + '-' + v; i.checked = v === on; l.append(i, el('span', '', t)); return l; });
+$('svc').append(...pick('s', Object.entries(SHOP.services).map(([k, v]) => [k, v.name]), 'groom'));
+$('siz').append(...pick('z', [['small', 'Small, up to 10 kg'], ['medium', 'Medium, 10 to 25 kg'], ['large', 'Large, over 25 kg']], 'medium'));
+const val = n => document.querySelector('input[name=' + n + ']:checked').value;
+function sum() { const s = val('s'); $('sizes').hidden = !needsSize(s); $('sum').textContent = '$' + price(s, val('z')); $('why').textContent = SHOP.services[s].name + ', about ' + SHOP.services[s].min + ' minutes. Pay in the shop.'; }
+$('calc').onchange = sum; sum();
+$('go').onclick = () => { const s = val('s'); $('book').scrollIntoView(); send(SHOP.services[s].name + (needsSize(s) ? ' for a ' + val('z') + ' dog' : '')); };
+$('hours').append(...['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'].map((d, i) => { const li = el('li'); li.append(el('span', '', d), el('span', '', SHOP.openDow.includes((i + 1) % 7) ? '9 AM to 5 PM' : 'Closed')); return li; }));
+
+const hot = window.claude && window.claude.hot;
+function start(d) { if (d && d.st) { st = d.st; log = d.log; out = d.out; chips = d.chips; draw(); } else reset(); }
+if (hot && hot.snapshot) hot.snapshot(() => ({ st, log, out, chips }));
+if (hot && hot.ready) hot.ready(start); else start(hot && hot.data);
+}
+</script>
+</body>
+</html>

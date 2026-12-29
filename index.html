@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nithin Mothe demos</title>
+<meta name="claude:search" content="A one-page portfolio of working demos for a freelance developer and video editor. A client opens a booking website, an inbox automation, a voice agent recording, a live resume app and short video ads, reads what each does for a business, and finds an email to get in touch. White page with big coloured panels.">
+<meta name="description" content="Working demos of websites, AI agents, automations and short videos by Nithin Mothe. Open them and try them.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#101213);--ink:light-dark(#111415,#f3f4f2);--soft:light-dark(#555d60,#b3bbbc);--line:light-dark(#dfe3e3,#2b3133);--link:light-dark(#4a1fc4,#c0acff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:12px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:800;line-height:1.05;letter-spacing:-.02em;margin:0}h1{font-size:clamp(40px,6.6vw,70px);max-width:13em}h2{font-size:clamp(29px,4vw,42px)}h3{font-size:21px;letter-spacing:-.01em}p{margin:0}
+a{color:var(--link)}.w{max-width:1200px;margin:auto;padding-inline:max(16px,4vw)}
+header .w{display:flex;justify-content:space-between;align-items:center;gap:8px 20px;flex-wrap:wrap;padding-block:16px}header b{font-size:19px}header a{color:inherit;font-weight:600;padding-block:10px}
+.intro{padding-block:clamp(20px,4vw,56px) clamp(26px,4vw,48px)}.intro p{font-size:20px;color:var(--soft);max-width:36em;margin-top:18px}
+.b{font-weight:800;min-height:50px;padding:12px 22px;border-radius:12px;background:var(--ink);color:var(--bg);text-decoration:none;display:inline-flex;align-items:center;margin-top:22px}
+:focus-visible{outline:3px solid #6a3df0;outline-offset:3px}
+.strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.strip a{height:clamp(230px,30vw,400px);display:flex;flex-direction:column;justify-content:space-between;text-decoration:none;color:#1c1408;padding:20px 20px 0;overflow:hidden;font-weight:800;font-size:clamp(19px,2vw,26px);line-height:1.1}
+.strip img{display:block;width:100%;height:68%;object-fit:contain;object-position:50% 100%}
+.sun{background:#ffd54a}.box{background:#dda568}.strip .night,.strip .vio{color:#fff}.night{background:#11151c}.vio{background:#5b22d8}
+.talk{font-size:15px;font-weight:600;line-height:1.35;display:grid;gap:8px;padding-bottom:22px}.talk span{border-radius:12px;padding:9px 12px;background:#26303d;justify-self:start}.talk .me{background:#0c5f57;justify-self:end}
+.strip .vio img{height:72%;object-fit:cover;object-position:50% 40%;width:62%;margin:0 auto;border:3px solid #fff;border-bottom:0;border-radius:18px 18px 0 0}
+.item{padding-block:clamp(40px,6vw,80px)}.item+.item{border-top:1px solid var(--line)}
+.item .w{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}.item:nth-of-type(even) .pic{order:2}
+.pic{border-radius:24px;overflow:hidden;display:block}.pic img,.pic video{display:block;width:100%;height:auto}.pic.sun,.pic.box{padding:26px 26px 0}.pic.app{border:1px solid var(--line)}
+.item p{margin-top:14px;color:var(--soft)}.item p strong{color:var(--ink)}
+.what{display:inline-block;font-size:15px;font-weight:600;border:1.5px solid var(--line);border-radius:8px;padding:4px 10px;margin-bottom:14px}
+.vids{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.vids figure{margin:0}.vids video{display:block;width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:20px;background:#000}.vids figcaption{font-size:15px;margin-top:10px;color:var(--soft)}.vids figcaption b{display:block;color:var(--ink)}
+.how{background:#5b22d8;color:#fff;padding-block:clamp(40px,6vw,76px)}.how .g{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-top:26px}.how .g p{margin-top:8px;color:#e6dcff}
+.end{padding-block:clamp(44px,7vw,90px)}.end p{color:var(--soft);max-width:38em;margin-top:14px;font-size:19px}.mail{display:inline-block;font-weight:800;font-size:clamp(20px,3.6vw,34px);margin-top:20px;overflow-wrap:anywhere}
+footer{border-top:1px solid var(--line);padding-block:22px;font-size:15px;color:var(--soft)}footer .w{display:flex;gap:6px 22px;flex-wrap:wrap}footer a{padding-block:8px}
+@media(max-width:820px){.strip{grid-template-columns:repeat(2,minmax(0,1fr))}.item .w{grid-template-columns:minmax(0,1fr)}.item .w .pic.pic{order:0}.how .g{grid-template-columns:minmax(0,1fr)}.strip a{height:clamp(220px,62vw,400px);padding:16px 16px 0}.talk{font-size:14px;gap:6px}.talk span{padding:7px 10px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header><div class="w"><b>Nithin Mothe</b><a href="#contact">Contact</a></div></header>
+<main>
+<div class="w intro"><h1>Try my work before you hire me</h1><p>I build websites, AI agents and automations, and I edit short videos. Open the pieces below and judge them yourself in a few minutes.</p></div>
+<nav class="strip" aria-label="Demos">
+<a class="sun" href="#website">A website that takes bookings<img src="m/dog.svg" alt=""></a>
+<a class="box" href="#automation">An inbox that sorts itself<img src="m/van.svg" alt=""></a>
+<a class="night" href="#agent">An agent for customer calls<span class="talk"><span>Is 9 to 11 still good?</span><span class="me">I won't be home</span><span>4 to 6 PM is free.</span></span></a>
+<a class="vio" href="#video">Short videos and ads<img src="m/ad-35s.jpg" alt=""></a>
+</nav>
+
+<section class="item" id="website"><div class="w"><a class="pic sun" href="groomer/" aria-label="Open the groomer website"><img src="m/dog.svg" alt="The groomer website's drawing of a dog in a bath"></a>
+<div><span class="what">Sample, made-up shop</span><h2>A website that takes bookings</h2><p>Chat to it in your own words. It finds a free time, gives the price, books, moves or cancels, and passes a worrying message to a person. The shop's diary fills in beside the chat.</p><p><strong>For your business:</strong> customers can book while you work or sleep, and the confirmations write themselves.</p><p><strong>Suits:</strong> salons, clinics, gyms, restaurants, repair shops.</p><a class="b" href="groomer/">Open and book a visit</a></div></div></section>
+
+<section class="item" id="automation"><div class="w"><a class="pic box" href="enquiries/" aria-label="Open the inbox sorter"><img src="m/van.svg" alt="The moving company's van and boxes"></a>
+<div><span class="what">Sample, made-up company</span><h2>An inbox that sorts itself</h2><p>Eight messy customer messages become a tidy job sheet, with the urgent ones on top and a first reply written for each. Then type a message of your own and see what it does.</p><p><strong>For your business:</strong> new customers can hear back sooner, and complaints stay on top.</p><p><strong>Suits:</strong> trades, agencies, shops and anyone with a busy inbox.</p><a class="b" href="enquiries/">Open and sort the inbox</a></div></div></section>
+
+<section class="item" id="agent"><div class="w"><div class="pic"><video src="m/voice.mp4" poster="m/voice.jpg" controls playsinline preload="none" aria-label="Recording of the repair visit agent, three minutes, no sound"></video></div>
+<div><span class="what">Hiring assignment, mock customers</span><h2>An agent for customer calls</h2><p>It confirms tomorrow's repair visits in Hindi or English, plans the technicians' day and fills freed places from a waiting list. An AI model reads what people say, and fixed rules make every decision.</p><p><strong>For your business:</strong> fewer wasted trips, and a person steps in when a call sounds urgent.</p><p>It runs in text today and isn't connected to a phone line. The recording has no sound, and the code is public.</p><a class="b" href="https://github.com/nithin-mothe/repair-visit-voice-agent">Read the code</a></div></div></section>
+
+<section class="item" id="product"><div class="w"><a class="pic app" href="https://www.resumeforgeai.online/" aria-label="Open ResumeForge AI"><img src="m/resumeforge.jpg" alt="ResumeForge AI home page"></a>
+<div><span class="what">My own live product</span><h2>A full web app, running today</h2><p>ResumeForge AI scores a resume, compares it with a job advert and builds a better version to download. It has sign-in, a database and an AI model behind it.</p><p><strong>For your business:</strong> the same parts make a customer portal, an internal tool or a first version of your product.</p><p><strong>Suits:</strong> founders and teams with an app idea.</p><a class="b" href="https://www.resumeforgeai.online/">Open ResumeForge AI</a></div></div></section>
+
+<section class="item" id="video"><div class="w"><div class="vids pic" style="border-radius:0"><figure><video src="m/ad-35s.mp4" poster="m/ad-35s.jpg" controls playsinline preload="none" aria-label="FRIDAY product ad, 35 seconds"></video><figcaption><b>Edited by me, start to finish</b>Product ad for FRIDAY, my AI assistant. 35 seconds.</figcaption></figure><figure><video src="m/film-31s.mp4" poster="m/film-31s.jpg" controls playsinline preload="none" aria-label="FRIDAY film, 31 seconds"></video><figcaption><b>Made with AI tools</b>A second FRIDAY film, generated in code. 31 seconds.</figcaption></figure></div>
+<div><span class="what">NK Creations, my editing brand</span><h2>Short videos and ads</h2><p>Reels, Shorts, TikToks and product ads with motion text, captions and sound, cut in Premiere Pro, After Effects, DaVinci Resolve or CapCut.</p><p><strong>For your business:</strong> send footage today and have a first cut within one day.</p><p><strong>Suits:</strong> creators, online shops and app makers.</p><a class="b" href="#contact">Ask for an edit</a></div></div></section>
+
+<section class="how"><div class="w"><h2>How a job runs</h2><div class="g"><div><h3>You describe it</h3><p>One message is enough. I ask about anything that's missing.</p></div><div><h3>We fix the price</h3><p>You get a written scope and one price before I start.</p></div><div><h3>You see it early</h3><p>I send a private link you can try, and you say what to change.</p></div><div><h3>You own it</h3><p>The files and the code are yours at the end.</p></div></div></div></section>
+
+<section class="end" id="contact"><div class="w"><h2>Tell me what you need</h2><p>I'm in Hyderabad, India, and work with clients anywhere. Say what your business does and which demo is closest. I build with AI coding tools, and I test the work before you see it.</p><a class="mail" href="mailto:mothenithin019@gmail.com?subject=I%20tried%20your%20demos">mothenithin019@gmail.com</a></div></section>
+</main>
+<footer><div class="w"><a href="https://nithinmothe.in">nithinmothe.in</a><a href="https://github.com/nithin-mothe">GitHub</a><a href="https://www.linkedin.com/in/nithin-mothe-143384383">LinkedIn</a></div></footer>
+</body>
+</html>

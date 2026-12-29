@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 300">
+<rect x="0" y="262" width="520" height="38" fill="#c98f52"/>
+<path d="M150 78h226v184H150z" fill="#fff"/><path d="M150 78h226v26H150z" fill="#e6efed"/><path d="M376 128h62q12 0 18 12l30 56q6 10 6 22v44H376z" fill="#0b625f"/><path d="M392 144h42q7 0 11 7l22 43h-75z" fill="#cfe8ee"/><path d="M418 144h16q7 0 11 7l22 43h-24z" fill="#a9d1db"/>
+<path d="M150 210h226v30H150z" fill="#0b625f"/><path d="M394 212h22" stroke="#fff" stroke-width="5" stroke-linecap="round"/><path d="M480 222h12v18h-12z" fill="#ffd98a"/><path d="M144 246h352v16H144z" fill="#17343a"/>
+<text x="263" y="172" text-anchor="middle" font-family="Arial Narrow,Arial,sans-serif" font-weight="700" font-size="50" fill="#17343a">Two Van</text>
+<g fill="#1c2426"><circle cx="212" cy="262" r="30"/><circle cx="430" cy="262" r="30"/></g><g fill="#d5dcdc"><circle cx="212" cy="262" r="13"/><circle cx="430" cy="262" r="13"/></g>
+<path d="M18 186h96v78H18z" fill="#b97a3b"/><path d="M88 186h26v78H88z" fill="#a2672d"/><path d="M58 186h15v78H58z" fill="#e8c48f"/><path d="M34 120h72v66H34z" fill="#c88a49"/><path d="M86 120h20v66H86z" fill="#af7335"/><path d="M62 120h13v66H62z" fill="#f0d3a5"/><path d="M42 172v-14m-5 5 5-6 5 6" stroke="#6b431a" stroke-width="3" fill="none" stroke-linecap="round"/>
+</svg>
